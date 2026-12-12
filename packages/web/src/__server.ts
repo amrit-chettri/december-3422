@@ -1,10 +1,12 @@
+
 import app from "./api";
 
-const port = Number(process.env.PORT ?? 3000);
+const port = Number(process.env.PORT ?? 4200);
 const distDir = `${import.meta.dirname}/../dist`;
 const indexPath = `${distDir}/index.html`;
 
 const server = Bun.serve({
+  hostname: "0.0.0.0",
   port,
   async fetch(request) {
     const url = new URL(request.url);
@@ -34,7 +36,7 @@ const server = Bun.serve({
   },
 });
 
-console.log(`Web server listening on http://localhost:${server.port}`);
+console.log(`Web server listening on http://0.0.0.0:${server.port}`);
 
 function getStaticFilePath(pathname: string) {
   const cleanPath = decodeURIComponent(pathname).replace(/^\/+/, "").replaceAll("..", "");

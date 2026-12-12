@@ -9,7 +9,7 @@
     "dev": "cd packages/web && bunx vite",
     "build": "turbo build --filter=@template/web",
     "build:web": "cd packages/web && bunx vite build",
-    "start": "pm2-runtime ecosystem.config.cjs",
+    "start": "cd packages/web && bun run start",
     "stop": "pm2 delete web-app 2>/dev/null || true",
     "kill:port": "bun run internal:kill-port",
     "lint": "GOMAXPROCS=4 GOMEMLIMIT=4GiB runkit lint",
