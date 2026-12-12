@@ -1,3 +1,4 @@
+
 {
   "name": "sandbox-app-template",
   "private": true,
@@ -8,7 +9,7 @@
     "dev": "cd packages/web && bunx vite",
     "build": "turbo build --filter=@template/web",
     "build:web": "cd packages/web && bunx vite build",
-    "start": "pm2 startOrRestart ecosystem.config.cjs --update-env",
+    "start": "pm2-runtime ecosystem.config.cjs",
     "stop": "pm2 delete web-app 2>/dev/null || true",
     "kill:port": "bun run internal:kill-port",
     "lint": "GOMAXPROCS=4 GOMEMLIMIT=4GiB runkit lint",
