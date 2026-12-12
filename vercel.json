@@ -1,12 +1,21 @@
+
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "bun install --frozen-lockfile",
-  "buildCommand": "bun run build && bun run --cwd packages/web build:vercel-api",
-  "outputDirectory": "packages/web/dist",
+  "buildCommand": "bun run build && bun run build:vercel-api",
+  "outputDirectory": "dist",
   "routes": [
-    { "src": "/api(/.*)?", "dest": "/api/handler?__hk_api_path=$1" },
-    { "handle": "filesystem" },
-    { "src": "/(?!api(?:/|$)|assets(?:/|$)).*", "dest": "/index.html" }
+    {
+      "src": "/api(/.*)?",
+      "dest": "/api/handler?__hk_api_path=$1"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(?!api(?:/|$)|assets(?:/|$)).*",
+      "dest": "/index.html"
+    }
   ]
 }
