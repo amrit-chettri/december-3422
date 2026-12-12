@@ -1,11 +1,5 @@
 {
   "__ports.cjs": "0024e1569c602b62848b69223e2481f9d3bb62d9deee1edf33eb103d8569ee14",
-  "packages/desktop/electron/__electron-env.d.ts": "d36c582a67c54bbea3364756e6d37c6e268d1cd65fe44911fda44303dd91f3b5",
-  "packages/desktop/electron/__no-renderer.ts": "a3cc64e8a0fbdcd49c556842959e38134ef0c9c36235a8e04fe75011f6f6d47e",
-  "packages/mobile/__env.d.ts": "507f4388de065285c2de1cbf852eca19f65d2e4e111a1b6015d120a004f7da15",
-  "packages/mobile/components/__ErrorBoundary.tsx": "2ec0abace25c9304e9e710178d4831f9c61f7a3be0aa0814d9ea08064c27987f",
-  "packages/mobile/lib/__analytics.ts": "85678c46a7e75b0dee9b96af639184f4b4ea3dccf8ba2e42b841d2f6efd9aeea",
-  "packages/mobile/lib/__web-safe-area.ts": "f53718e929c3739df1876de84b1e926fc2a98aa28b0074aa473ac76884f6b8f0",
   "packages/web/src/__server.ts": "aeb8b19c1096c1ea3b22e8e21c4084706196b8ae55265160fe4aa3c47853098e",
   "packages/web/src/api/__core/app.ts": "f1015a86fc58ef1272105ca458f849f9765deca24b1217837ea00a8791c5bef8",
   "packages/web/src/api/database/__client.ts": "ccb21d4ec50c4a255dad39322c20dc7f7e22df0b65a58be6b35e5c1a8caec1e1",
