@@ -5,6 +5,7 @@ node_modules
 out
 dist
 dist-electron
+dist-server
 release
 web-build
 *.tgz
@@ -34,6 +35,9 @@ report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
 .cache
 *.tsbuildinfo
 .turbo
+.vercel/
+.wrangler/
+.dev.vars*
 
 # IntelliJ based IDEs
 .idea

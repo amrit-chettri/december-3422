@@ -1,0 +1,19 @@
+[Unit]
+Description=Himalayan Kitchen Bun web server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=himalayan
+Group=himalayan
+WorkingDirectory=/srv/himalayan-kitchen
+Environment=NODE_ENV=production PORT=3000
+EnvironmentFile=/etc/himalayan-kitchen/app.env
+ExecStart=/usr/local/bin/bun --no-env-file packages/web/src/server.ts
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

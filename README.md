@@ -105,3 +105,5 @@ Use one website and set `HK_WEB_SURFACE=combined` (the default). Keep the existi
 The URL is unlisted, not an access control. The app still checks the reviewer role and authenticator grant before allowing access to protected platform data.
 
 Surface and authorization regression tests: `bun test tests/surface.test.ts` from `packages/web`. Tests use disposable SQLite and verify reviewer MFA, role checks, and the optional split-mode boundaries.
+
+See the [deployment guide](deploy/README.md) for Vercel, Cloudflare Tunnel, and Prabhu Host or another Linux VPS, including environment names and smoke tests.
