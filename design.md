@@ -9,10 +9,12 @@ Soft neumorphism: cool lower shadows, white upper highlights, and lightly inset 
 Self-hosted Inter Variable, with a system fallback. 400 for descriptions, 550–600 for controls and labels, 650–750 for headings and totals. Large headings use tighter tracking; money remains tabular.
 
 ## Layout
-- Public: spacious hero with an abstract Himalayan mountain illustration, raised menu sections and checkout cards; responsive sticky header and cart bar.
+- Public: warm, photo-led homepage with a responsive ordering guide, signature dish photography without prices or add-to-cart controls, and clear restaurant contact; raised menu sections and checkout cards.
+- Customer menu: use food photography for Starters, Mains, and Desserts; selecting a category displays its live items, while Drinks remain hidden. Preserve availability, pricing, and cart controls across screen sizes.
 - Staff: raised, icon-led sidebar on desktop; horizontal navigation on mobile. Group metrics, forms and data in reusable surfaces.
 - Platform: separate owner sign-in/setup and authenticator steps, a high-contrast console header, and a recessed navigation rail. Keep All restaurants first and Account settings separate.
 - Shared sign-in screens: raised cards, inset fields, clear primary action. Honor reduced motion.
+- Restaurant staff sign-in and signup: use the RestoFlow split hero and raised account card on desktop. On narrow screens, prioritize the form, stack registration fields and recovery questions, and keep header and controls within the viewport.
 
 ## Behavioral invariants
 This redesign is frontend-only. Keep URLs, role gates, MFA, data, prices, cart/checkout behavior, billing/payment review, and printable receipts intact. Keep responsive layouts and meaningful table availability colors.
@@ -21,3 +23,7 @@ Use the established blue/white card and button patterns. Restaurants manage thei
 
 ## Customer menu QR
 Place the owner-only QR action beside the existing Customer menu link. Use the dashboard dialog and buttons around the preview, but keep the downloaded QR itself plain black on white with a full quiet zone and no logo, text or watermark.
+
+## Image attribution
+- Dal Bhat category and thali photo, “Nepali dal-bhat-tarkari,” by Subhashish Panigrahi: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source image](https://commons.wikimedia.org/wiki/File:Nepali_dal-bhat-tarkari.jpg).
+- Desserts category photo, “Diwali greetings shot with Gulab Jamun and Milk Cake,” by Sayantan Sarkar: [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [source image](https://commons.wikimedia.org/wiki/File:Diwali_greetings_shot_with_Gulab_Jamun_and_Milk_Cake.jpg).

@@ -100,9 +100,9 @@ function TableDetail() {
                       </div>
                       <ul className="mt-3 divide-y divide-[var(--hk-line)] text-sm">
                         {o.items.map((i) => (
-                          <li key={i.id} className="flex justify-between py-1.5">
-                            <span>{i.quantity} × {i.itemNameSnapshot}</span>
-                            <span className="tabular-nums">{money(i.lineTotalCents, current.currency)}</span>
+                          <li key={i.id} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-1.5">
+                            <span className="min-w-0 flex-1 break-words">{i.quantity} × {i.itemNameSnapshot}</span>
+                            <span className="shrink-0 tabular-nums">{money(i.lineTotalCents, current.currency)}</span>
                           </li>
                         ))}
                       </ul>
@@ -149,9 +149,9 @@ function TableDetail() {
               >
                 <label className="flex flex-col gap-1.5 text-sm">
                   <span className="font-medium">Flat discount ({current.currency})</span>
-                  <div className="flex gap-2">
-                    <Input inputMode="decimal" placeholder={String(current.bill.discountCents / 100)} value={discountInput} onChange={(e) => setDiscountInput(e.target.value)} />
-                    <Btn type="submit" variant="secondary" disabled={setDiscount.isPending || discountInput === ""}>Apply</Btn>
+                  <div className="flex min-w-0 gap-2">
+                    <Input className="min-w-0 flex-1" inputMode="decimal" placeholder={String(current.bill.discountCents / 100)} value={discountInput} onChange={(e) => setDiscountInput(e.target.value)} />
+                    <Btn className="shrink-0" type="submit" variant="secondary" disabled={setDiscount.isPending || discountInput === ""}>Apply</Btn>
                   </div>
                 </label>
               </form>}
@@ -168,8 +168,8 @@ function TableDetail() {
           <ul className="hk-raised divide-y divide-[var(--hk-line)] rounded-xl">
             {pastSessions.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
-                <span>Session #{s.sessionNumber} · {dateTime(s.startedAt)} → {dateTime(s.closedAt)} · {s.orderCount} orders</span>
-                <span className="flex items-center gap-4">
+                <span className="min-w-0 flex-1 break-words">Session #{s.sessionNumber} · {dateTime(s.startedAt)} → {dateTime(s.closedAt)} · {s.orderCount} orders</span>
+                <span className="flex shrink-0 items-center gap-4">
                   <span className="font-semibold tabular-nums">{money(s.totalCents ?? 0)}</span>
                   <Link href={`/admin/bills/${s.id}`} className="font-semibold text-[var(--hk-blue)]">Bill</Link>
                 </span>

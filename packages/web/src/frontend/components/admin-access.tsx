@@ -1,5 +1,5 @@
 import { ORPCError } from "@orpc/client";
-import { ArrowLeft, Mountain } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useLayoutEffect, useState, type ReactNode } from "react";
 import { Link, Redirect } from "wouter";
 import { pinDashboardRestaurant } from "../lib/api";
@@ -16,7 +16,6 @@ export function AccountCard({ title, subtitle, children }: { title: string; subt
       <div className="w-full max-w-lg">
         {HK_WEB_SURFACE !== "platform" && <Link href="/" className="mb-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--hk-blue)]"><ArrowLeft aria-hidden="true" size={16} />Back to menu site</Link>}
         <Card className="sm:p-8">
-          <div className="hk-inset mb-5 grid size-12 place-items-center rounded-xl text-[var(--hk-blue)]"><Mountain aria-hidden="true" size={23} /></div>
           <h1 className="font-display text-3xl font-bold">{title}</h1>
           <p className="mt-2 text-sm leading-relaxed text-[var(--hk-muted)]">{subtitle}</p>
           {children}

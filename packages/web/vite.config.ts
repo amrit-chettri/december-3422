@@ -2,9 +2,9 @@ import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwind from "@tailwindcss/vite";
 import path from "path";
-import runableAnalyticsPlugin from "./vite/__plugins/runable-analytics-plugin";
-import honoDevPlugin from "./vite/__plugins/hono-dev-plugin";
-import assetOptimizerPlugin from "./vite/__plugins/asset-optimizer-plugin";
+import runableAnalyticsPlugin from "./vite/__plugins/runable-analytics-plugin.ts";
+import honoDevPlugin from "./vite/__plugins/hono-dev-plugin.ts";
+import assetOptimizerPlugin from "./vite/__plugins/asset-optimizer-plugin.ts";
 import ports from "../../__ports.cjs";
 import { parseWebSurface } from "./src/shared/web-surface.ts";
 

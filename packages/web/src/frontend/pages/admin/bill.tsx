@@ -62,9 +62,9 @@ function Bill() {
                 </p>
                 <ul className="mt-1 space-y-1">
                   {o.items.map((i) => (
-                    <li key={i.id} className="flex justify-between gap-3">
-                      <span>{i.quantity} × {i.itemNameSnapshot}</span>
-                      <span className="tabular-nums">{money(i.lineTotalCents, d.currency)}</span>
+                    <li key={i.id} className="flex flex-wrap justify-between gap-x-3 gap-y-1">
+                      <span className="min-w-0 flex-1 break-words">{i.quantity} × {i.itemNameSnapshot}</span>
+                      <span className="shrink-0 tabular-nums">{money(i.lineTotalCents, d.currency)}</span>
                     </li>
                   ))}
                 </ul>

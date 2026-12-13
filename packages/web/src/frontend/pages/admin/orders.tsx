@@ -53,12 +53,12 @@ function Orders() {
           <h1 className="font-display text-3xl font-bold">Orders</h1>
           <p className="text-sm text-[var(--hk-muted)]">Refreshes every 5 seconds.</p>
         </div>
-        <div className="flex gap-3">
-          <Select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value as Status | "")} className="w-40">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:gap-3">
+          <Select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value as Status | "")} className="w-full sm:w-40">
             <option value="">All statuses</option>
             {(Object.keys(NEXT) as Status[]).map((s) => <option key={s} value={s}>{s}</option>)}
           </Select>
-          <Select aria-label="Filter by type" value={orderType} onChange={(e) => setOrderType(e.target.value as "dine_in" | "takeaway" | "")} className="w-40">
+          <Select aria-label="Filter by type" value={orderType} onChange={(e) => setOrderType(e.target.value as "dine_in" | "takeaway" | "")} className="w-full sm:w-40">
             <option value="">All types</option>
             <option value="dine_in">Dine in</option>
             <option value="takeaway">Takeaway</option>
@@ -69,7 +69,7 @@ function Orders() {
       <section className="mt-6" aria-labelledby="totals-heading">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <h2 id="totals-heading" className="font-display text-xl font-bold">Cash totals</h2>
-          <Select aria-label="Totals period" value={period} onChange={(e) => setPeriod(e.target.value ? Number(e.target.value) : "")} className="w-44">
+          <Select aria-label="Totals period" value={period} onChange={(e) => setPeriod(e.target.value ? Number(e.target.value) : "")} className="w-full sm:w-44">
             <option value={1}>Today</option>
             <option value={7}>Last 7 days</option>
             <option value={30}>Last 30 days</option>

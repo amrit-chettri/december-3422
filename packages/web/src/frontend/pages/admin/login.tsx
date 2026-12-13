@@ -1,8 +1,9 @@
 import { useState, type FormEvent } from "react";
+import { ArrowRight, Mail } from "lucide-react";
 import { Link, Redirect } from "wouter";
 import { authClient, isAdmin } from "../../lib/auth";
 import { normalizePhone, isValidPhone } from "../../../shared/phone";
-import { AccountCard, accountLink } from "../../components/admin-access";
+import { RestaurantAuthLayout } from "../../components/restaurant-auth-layout";
 import { Btn, ErrorBox, Field, Input, Loading, SecretField } from "../../components/kit";
 
 export default function AdminLogin() {
@@ -45,20 +46,23 @@ export default function AdminLogin() {
   }
 
   return (
-    <AccountCard title="Staff sign in" subtitle="Sign in to manage your restaurant, orders and bills.">
-      <form onSubmit={submit} className="mt-6 grid gap-4">
+    <RestaurantAuthLayout variant="login" title="Staff Sign In" subtitle="Access your restaurant dashboard, orders, and bills.">
+      <form onSubmit={submit} className="auth-login-form">
         <Field label={byEmail ? "Email" : "Phone number"}>
-          <Input type={byEmail ? "email" : "tel"} required autoComplete="username" value={identity} onChange={(e) => setIdentity(e.target.value)} />
+          <Input type={byEmail ? "email" : "tel"} required autoComplete="username" placeholder={byEmail ? "you@example.com" : "+977 98X-XXXXXXX"} value={identity} onChange={(e) => setIdentity(e.target.value)} />
         </Field>
-        <SecretField label="Password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        <div className="auth-password-field">
+          <SecretField label="Password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Link href="/admin/recover" className="auth-link">Forgot password?</Link>
+        </div>
         {error && <ErrorBox message={error} />}
-        <Btn type="submit" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</Btn>
+        <Btn type="submit" disabled={busy} className="auth-submit">{busy ? "Signing in…" : <>Sign in to Dashboard <ArrowRight size={16} aria-hidden="true" /></>}</Btn>
       </form>
-      <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
-        <button type="button" className={accountLink} onClick={() => { setByEmail(!byEmail); setIdentity(""); setError(""); }}>{byEmail ? "Use phone instead" : "Use email instead"}</button>
-        <Link href="/admin/recover" className={accountLink}>Forgot password?</Link>
-      </div>
-      <p className="mt-6 border-t border-[var(--hk-line)] pt-4 text-sm">New here? <Link href="/admin/signup" className={accountLink}>Register your restaurant</Link></p>
-    </AccountCard>
+      <div className="auth-divider"><span>Or sign in with</span></div>
+      <button type="button" className="auth-email-toggle" onClick={() => { setByEmail(!byEmail); setIdentity(""); setError(""); }}>
+        <Mail size={15} aria-hidden="true" />{byEmail ? "Use phone number instead" : "Use email address instead"}
+      </button>
+      <div className="auth-new-account"><span>New to RestoFlow?</span><Link href="/admin/signup">Register Your Restaurant</Link></div>
+    </RestaurantAuthLayout>
   );
 }

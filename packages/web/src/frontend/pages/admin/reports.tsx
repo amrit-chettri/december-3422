@@ -21,15 +21,15 @@ function Reports() {
           <h1 className="font-display text-3xl font-bold">Sales reports</h1>
           <p className="text-sm text-[var(--hk-muted)]">Nepal time · Gross item sales before discounts and tax, not payments received. Cancelled orders excluded.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Select aria-label="Period" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-48">
+        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+          <Select aria-label="Period" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-full sm:w-48">
             <option value={1}>Today’s collection</option>
             <option value={7}>Last 7 days</option>
             <option value={14}>Last 14 days</option>
             <option value={30}>Last 30 days</option>
             <option value={90}>Last 90 days</option>
           </Select>
-          <Btn variant="secondary" onClick={() => q.refetch()} disabled={q.isFetching}>Refresh</Btn>
+          <Btn className="w-full sm:w-auto" variant="secondary" onClick={() => q.refetch()} disabled={q.isFetching}>Refresh</Btn>
         </div>
       </div>
       {q.isLoading && <Loading />}
@@ -58,8 +58,8 @@ function Reports() {
             ) : (
               <ol className="mt-3 divide-y divide-[var(--hk-line)] text-sm">
                 {d.topItems.map((t, i) => (
-                  <li key={t.name} className="flex items-center justify-between py-2">
-                    <span><span className="mr-2 text-[var(--hk-muted)] tabular-nums">{i + 1}.</span>{t.name}</span>
+                  <li key={t.name} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2">
+                    <span className="min-w-0 break-words"><span className="mr-2 text-[var(--hk-muted)] tabular-nums">{i + 1}.</span>{t.name}</span>
                     <span className="tabular-nums">{t.quantity} sold · {money(t.grossCents, d.currency)}</span>
                   </li>
                 ))}

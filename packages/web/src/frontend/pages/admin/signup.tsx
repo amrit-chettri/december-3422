@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "wouter";
-import { AccountCard, accountLink } from "../../components/admin-access";
+import { RestaurantAuthLayout } from "../../components/restaurant-auth-layout";
 import { Btn, ErrorBox, Field, Input, SecretField } from "../../components/kit";
 import { SecurityQuestionFields, blankQuestions, configuredQuestions } from "../../components/security-question-fields";
 import { authClient } from "../../lib/auth";
@@ -37,19 +37,19 @@ export default function AdminSignup() {
   }
 
   return (
-    <AccountCard title="Register your restaurant" subtitle="Create an owner account and set up password recovery.">
-      {!created && <form className="mt-6 grid gap-4" onSubmit={submit}>
+    <RestaurantAuthLayout variant="signup" title="Register your restaurant" subtitle="Create an owner account and set up password recovery.">
+      {!created && <form className="auth-signup-form" onSubmit={submit}>
         <Field label="Owner name"><Input name="name" required maxLength={80} autoComplete="name" /></Field>
         <Field label="Restaurant name"><Input name="restaurant" required minLength={2} maxLength={100} autoComplete="organization" /></Field>
         <Field label="Phone number"><Input name="phone" type="tel" required maxLength={30} autoComplete="tel" /></Field>
         <Field label="Email (optional)"><Input name="email" type="email" maxLength={120} autoComplete="email" /></Field>
-        <SecretField label="Password (at least 8 characters)" name="password" minLength={8} maxLength={128} required autoComplete="new-password" />
-        <SecurityQuestionFields value={questions} onChange={setQuestions} />
-        {error && <ErrorBox message={error} />}
-        <Btn type="submit" disabled={busy}>{busy ? "Registering…" : "Register restaurant"}</Btn>
+        <div className="auth-signup-span"><SecretField label="Password (at least 8 characters)" name="password" minLength={8} maxLength={128} required autoComplete="new-password" /></div>
+        <div className="auth-signup-span"><SecurityQuestionFields value={questions} onChange={setQuestions} /></div>
+        {error && <div className="auth-signup-span"><ErrorBox message={error} /></div>}
+        <div className="auth-signup-span"><Btn type="submit" disabled={busy} className="auth-submit">{busy ? "Registering…" : "Register restaurant"}</Btn></div>
       </form>}
       {created && <div className="mt-4">{error ? <ErrorBox message={error} /> : <p>Restaurant registered.</p>}</div>}
-      <p className="mt-5 text-sm"><Link href="/admin/login" className={accountLink}>Back to sign in</Link></p>
-    </AccountCard>
+      <div className="auth-signup-footer"><Link href="/admin/login">Back to sign in</Link></div>
+    </RestaurantAuthLayout>
   );
 }
