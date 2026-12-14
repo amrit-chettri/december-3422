@@ -1,5 +1,4 @@
 import { Route, Switch } from "wouter";
-import Index from "./pages/index";
 import Menu from "./pages/menu";
 import Checkout from "./pages/checkout";
 import OrderPlaced from "./pages/order-placed";
@@ -25,7 +24,7 @@ import { NotFound } from "./components/not-found";
 
 export default function RestaurantRoutes() {
   return <Switch>
-    <Route path="/" component={Index} />
+    <Route path="/" component={AdminLogin} />
     <Route path="/menu" component={Menu} />
     <Route path="/checkout" component={Checkout} />
     <Route path="/order/:id" component={OrderPlaced} />
