@@ -66,15 +66,14 @@ export function RestaurantAuthLayout({
   title,
   subtitle,
   children,
-  customerMenuHref = "/menu",
 }: {
   variant: "login" | "signup";
   title: string;
   subtitle: string;
   children: ReactNode;
-  customerMenuHref?: string | null;
 }) {
   const isSignup = variant === "signup";
+  const customerMenuHref = isSignup ? "/menu" : null;
   return (
     <div className={`auth-page auth-page-${variant}`}>
       <header className="auth-header">

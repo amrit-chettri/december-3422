@@ -95,7 +95,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
               className="h-10 min-w-0 justify-start px-2 md:mt-2 md:h-8 md:px-0"
               onClick={async () => {
                 await authClient.signOut();
-                window.location.assign(restaurant ? `/admin/login?restaurantId=${restaurant.id}` : "/admin/login");
+                window.location.assign("/admin/login");
               }}
             >
               Sign out

@@ -5,7 +5,6 @@ import { authClient, isAdmin } from "../../lib/auth";
 import { normalizePhone, isValidPhone } from "../../../shared/phone";
 import { RestaurantAuthLayout } from "../../components/restaurant-auth-layout";
 import { Btn, ErrorBox, Field, Input, Loading, SecretField } from "../../components/kit";
-import { storefrontMenuFromSearch } from "../../lib/storefront";
 
 export default function AdminLogin() {
   const session = authClient.useSession();
@@ -14,7 +13,6 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
-  const customerMenuHref = storefrontMenuFromSearch(window.location.search);
 
   if (session.isPending) return <Loading label="Checking access…" />;
   if (isAdmin(session.data?.user)) return <Redirect to="/admin" />;
@@ -48,7 +46,7 @@ export default function AdminLogin() {
   }
 
   return (
-    <RestaurantAuthLayout variant="login" title="Staff Sign In" subtitle="Access your restaurant dashboard, orders, and bills." customerMenuHref={customerMenuHref}>
+    <RestaurantAuthLayout variant="login" title="Staff Sign In" subtitle="Access your restaurant dashboard, orders, and bills.">
       <form onSubmit={submit} className="auth-login-form">
         <Field label={byEmail ? "Email" : "Phone number"}>
           <Input type={byEmail ? "email" : "tel"} required autoComplete="username" placeholder={byEmail ? "you@example.com" : "+977 98X-XXXXXXX"} value={identity} onChange={(e) => setIdentity(e.target.value)} />
