@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Utensils, Waves } from "lucide-react";
+import { Check, Utensils, Waves } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "wouter";
 
@@ -73,7 +73,6 @@ export function RestaurantAuthLayout({
   children: ReactNode;
 }) {
   const isSignup = variant === "signup";
-  const customerMenuHref = isSignup ? "/menu" : null;
   return (
     <div className={`auth-page auth-page-${variant}`}>
       <header className="auth-header">
@@ -81,15 +80,7 @@ export function RestaurantAuthLayout({
           <span className="auth-brand-mark"><Waves size={20} aria-hidden="true" /></span>
           <span>RestoFlow</span>
         </Link>
-        {customerMenuHref && <span className="auth-header-divider" aria-hidden="true" />}
-        {customerMenuHref && <Link href={customerMenuHref} className="auth-restaurant" aria-label="Customer menu">
-          <span className="auth-restaurant-copy"><strong>Customer menu</strong><small>Powered by RestoFlow</small></span>
-        </Link>}
         <nav className="auth-header-nav" aria-label="Account navigation">
-          {customerMenuHref && <Link href={customerMenuHref} className="auth-header-link">
-            <span className="auth-nav-desktop-label">Customer menu</span>
-            <span className="auth-nav-mobile-label">Menu</span>
-          </Link>}
           {isSignup
             ? <Link href="/admin/login" className="auth-header-cta auth-account-switch">
               <span className="auth-nav-desktop-label">Already registered? Sign in</span>
@@ -123,7 +114,6 @@ export function RestaurantAuthLayout({
           <h2 id="auth-title">{title}</h2>
           <p className="auth-panel-subtitle">{subtitle}</p>
           {children}
-          {customerMenuHref && <Link href={customerMenuHref} className="auth-back-menu"><ArrowRight size={14} aria-hidden="true" />Back to customer menu</Link>}
         </section>
       </main>
       <footer className="auth-footer">© RestoFlow · Restaurant management made simple</footer>
