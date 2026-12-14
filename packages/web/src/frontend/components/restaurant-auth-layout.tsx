@@ -66,11 +66,13 @@ export function RestaurantAuthLayout({
   title,
   subtitle,
   children,
+  customerMenuHref = "/menu",
 }: {
   variant: "login" | "signup";
   title: string;
   subtitle: string;
   children: ReactNode;
+  customerMenuHref?: string | null;
 }) {
   const isSignup = variant === "signup";
   return (
@@ -80,25 +82,31 @@ export function RestaurantAuthLayout({
           <span className="auth-brand-mark"><Waves size={20} aria-hidden="true" /></span>
           <span>RestoFlow</span>
         </Link>
-        <span className="auth-header-divider" aria-hidden="true" />
-        <Link href="/" className="auth-restaurant" aria-label="Himalayan Kitchen customer menu">
-          <span className="auth-restaurant-copy"><strong>Himalayan Kitchen</strong><small>Powered by RestoFlow</small></span>
-        </Link>
+        {customerMenuHref && <span className="auth-header-divider" aria-hidden="true" />}
+        {customerMenuHref && <Link href={customerMenuHref} className="auth-restaurant" aria-label="Customer menu">
+          <span className="auth-restaurant-copy"><strong>Customer menu</strong><small>Powered by RestoFlow</small></span>
+        </Link>}
         <nav className="auth-header-nav" aria-label="Account navigation">
-          <Link href="/" className="auth-header-link">
+          {customerMenuHref && <Link href={customerMenuHref} className="auth-header-link">
             <span className="auth-nav-desktop-label">Customer menu</span>
             <span className="auth-nav-mobile-label">Menu</span>
-          </Link>
+          </Link>}
           {isSignup
-            ? <Link href="/admin/login" className="auth-header-cta">Already registered? Sign in</Link>
-            : <Link href="/admin/signup" className="auth-header-link">Register restaurant</Link>}
+            ? <Link href="/admin/login" className="auth-header-cta auth-account-switch">
+              <span className="auth-nav-desktop-label">Already registered? Sign in</span>
+              <span className="auth-nav-mobile-label">Sign in</span>
+            </Link>
+            : <Link href="/admin/signup" className="auth-header-link auth-account-switch">
+              <span className="auth-nav-desktop-label">Register restaurant</span>
+              <span className="auth-nav-mobile-label">Sign up</span>
+            </Link>}
         </nav>
       </header>
 
       <main className="auth-main">
         <section className="auth-story" aria-label="Restaurant management features">
           <p className="auth-eyebrow"><span />Built for modern restaurants</p>
-          <h1>{isSignup ? "Get Himalayan Kitchen started on RestoFlow" : "Empower your restaurant operations"}</h1>
+          <h1>{isSignup ? "Bring your restaurant to RestoFlow" : "Empower your restaurant operations"}</h1>
           <p className="auth-story-copy">
             {isSignup
               ? "Set up your restaurant management dashboard in minutes. Manage QR digital menus, contactless payments, table orders, and sales tracking."
@@ -116,7 +124,7 @@ export function RestaurantAuthLayout({
           <h2 id="auth-title">{title}</h2>
           <p className="auth-panel-subtitle">{subtitle}</p>
           {children}
-          <Link href="/" className="auth-back-menu"><ArrowRight size={14} aria-hidden="true" />Back to customer menu</Link>
+          {customerMenuHref && <Link href={customerMenuHref} className="auth-back-menu"><ArrowRight size={14} aria-hidden="true" />Back to customer menu</Link>}
         </section>
       </main>
       <footer className="auth-footer">© RestoFlow · Restaurant management made simple</footer>

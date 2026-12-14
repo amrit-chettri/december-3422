@@ -4,6 +4,14 @@ export const storefrontMenu = (id?: number) => id === undefined ? "/menu" : `/r/
 export const storefrontCheckout = (id?: number) => id === undefined ? "/checkout" : `/r/${id}/checkout`;
 export const storefrontOrder = (orderId: number, id?: number) => id === undefined ? `/order/${orderId}` : `/r/${id}/order/${orderId}`;
 
+export function storefrontMenuFromSearch(search: string): string | null {
+  const values = new URLSearchParams(search).getAll("restaurantId");
+  if (values.length === 0) return storefrontMenu();
+  if (values.length !== 1 || !/^[1-9]\d*$/.test(values[0])) return null;
+  const id = Number(values[0]);
+  return Number.isSafeInteger(id) ? storefrontMenu(id) : null;
+}
+
 export function useStorefrontId() {
   const { restaurantId } = useParams<{ restaurantId?: string }>();
   if (restaurantId === undefined) return undefined;

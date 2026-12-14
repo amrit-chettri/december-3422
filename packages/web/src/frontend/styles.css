@@ -390,6 +390,7 @@ body {
   .auth-header-nav { gap: 0; }
   .auth-header-nav a { display: none; }
   .auth-header-nav a[href="/"] { display: inline-flex; min-height: 36px; align-items: center; padding-inline: 5px; }
+  .auth-header-nav .auth-account-switch { display: inline-flex; min-height: 36px; align-items: center; padding: 6px 7px; border: 1px solid #9db5e5; border-radius: 8px; color: #234da8; }
   .auth-nav-desktop-label { display: none; }
   .auth-nav-mobile-label { display: inline; color: #234da8; font-size: 11px; }
   .auth-main, .auth-page-signup .auth-main { display: block; width: min(100% - 28px, 540px); padding-block: 19px 30px; }

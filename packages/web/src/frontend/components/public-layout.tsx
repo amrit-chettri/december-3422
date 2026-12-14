@@ -1,19 +1,27 @@
 import { storefrontCheckout, storefrontMenu, useStorefrontId } from "../lib/storefront";
 import { useEffect, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
-import { ArrowUpRight, ShoppingBag } from "lucide-react";
+import { LayoutDashboard, ShoppingBag } from "lucide-react";
+import { authClient, isAdmin } from "../lib/auth";
 import { useMenu, useRestaurant } from "../queries/public";
+import { useRestaurants } from "../queries/restaurants";
 import { useCart } from "../lib/cart";
 import { ErrorBox, Loading } from "./kit";
 
 export function PublicLayout({ children }: { children: ReactNode }) {
   const restaurantId = useStorefrontId();
+  const session = authClient.useSession();
+  const isStaffAdmin = !session.isPending && isAdmin(session.data?.user);
+  const memberships = useRestaurants(isStaffAdmin && restaurantId !== undefined && restaurantId > 0);
   const restaurant = useRestaurant();
   const cart = useCart();
   const menu = useMenu();
   const [location] = useLocation();
   const menuPath = storefrontMenu(restaurantId);
   const checkoutPath = storefrontCheckout(restaurantId);
+  const ownsRestaurant = isStaffAdmin && restaurantId !== undefined && restaurantId > 0 &&
+    memberships.data?.items.some((item) => item.id === restaurantId && item.role === "owner");
+  const adminPath = memberships.data?.activeId === restaurantId ? "/admin" : "/admin/restaurants";
   // Keep the cart priced at the live menu, so the total always matches what the server charges.
   const sync = cart.sync;
   useEffect(() => {
@@ -37,13 +45,18 @@ export function PublicLayout({ children }: { children: ReactNode }) {
               <ShoppingBag size={15} aria-hidden="true" />
               <span>Cart{cart.count > 0 ? ` · ${cart.count}` : ""}</span>
             </Link>
-            <Link href="/admin/login" className="hk-staff-link hk-secondary hidden items-center gap-1 rounded-lg px-3 py-2 text-xs font-semibold sm:inline-flex">
-              Staff Portal <ArrowUpRight size={13} aria-hidden="true" />
-            </Link>
+            {ownsRestaurant && <Link href={adminPath} aria-label={`Open ${restaurant.data?.name ?? "restaurant"} staff workspace`} className="hk-secondary inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg sm:h-auto sm:w-auto sm:gap-1.5 sm:px-3 sm:py-2">
+              <LayoutDashboard size={16} aria-hidden="true" />
+              <span className="hidden sm:inline">Staff</span>
+            </Link>}
           </nav>
         </div>
       </header>
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-8 sm:py-10">{children}</main>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-7 sm:px-8 sm:py-10">
+        {isStaffAdmin && restaurantId !== undefined && restaurantId > 0 && memberships.isError &&
+          <ErrorBox message="Could not verify staff access for this restaurant." onRetry={() => void memberships.refetch()} />}
+        {children}
+      </main>
       {(restaurant.data?.address || restaurant.data?.phone) && (
         <footer className={`mx-auto w-full max-w-6xl border-t border-[var(--hk-line)] px-4 pt-5 text-sm text-[var(--hk-muted)] sm:px-8 ${cart.count > 0 && location === menuPath ? "pb-28" : "pb-7"}`}>
           {restaurant.data.address && <p>{restaurant.data.address}</p>}
