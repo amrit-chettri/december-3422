@@ -23,8 +23,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
       honoDevPlugin(),
       {
-        name: "himalayan-site-title",
-        transformIndexHtml: (html) => surface === "platform" ? html.replace("<title>Himalayan Kitchen</title>", "<title>Himalayan Platform Console</title>") : html,
+        name: "mounoon-site-title",
+        transformIndexHtml: (html) => surface === "platform" ? html.replace("<title>Mounoon</title>", "<title>Mounoon Platform Console</title>") : html,
       },
       react(),
       runableAnalyticsPlugin(),

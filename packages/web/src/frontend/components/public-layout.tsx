@@ -4,6 +4,7 @@ import { Link, useLocation } from "wouter";
 import { ShoppingBag } from "lucide-react";
 import { useMenu, useRestaurant } from "../queries/public";
 import { useCart } from "../lib/cart";
+import { restaurantDisplayName } from "../lib/restaurant-name";
 import { ErrorBox, Loading } from "./kit";
 
 export function PublicLayout({ children }: { children: ReactNode }) {
@@ -27,8 +28,8 @@ export function PublicLayout({ children }: { children: ReactNode }) {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <Link href={restaurantId === undefined ? "/" : menuPath} className="hk-storefront-brand flex min-w-0 items-center gap-2.5 rounded-lg sm:gap-3">
             <span className="hk-storefront-brand-copy">
-              <strong className="font-display">{restaurant.data?.name ?? "Restaurant"}</strong>
-              <small>Powered by RestoFlow</small>
+              <strong className="font-display">{restaurantDisplayName(restaurant.data?.name) ?? "Restaurant"}</strong>
+              <small>Powered by Mounoon</small>
             </span>
           </Link>
           <nav aria-label="Storefront" className="flex shrink-0 items-center gap-2 text-sm font-semibold sm:gap-3">

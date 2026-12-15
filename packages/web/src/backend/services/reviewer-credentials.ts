@@ -48,7 +48,7 @@ async function getInvite(db: DB, code: string, now: Date) {
 export async function startReviewerSetup(db: DB, token: string, now = new Date()) {
   const row = await getInvite(db, token, now);
   const email = setupEmail(row.id);
-  const uri = createOTP(seedFor(token)).url("Himalayan Kitchen Platform", email);
+  const uri = createOTP(seedFor(token)).url("Mounoon Platform", email);
   return { email, setupKey: new URL(uri).searchParams.get("secret")! };
 }
 

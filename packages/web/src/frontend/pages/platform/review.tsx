@@ -6,6 +6,7 @@ import { AccountCard, accountLink } from "../../components/admin-access";
 import { Btn, Card, Empty, ErrorBox, Field, Input, Loading, Modal, Select, StatusBadge, money, SecretField } from "../../components/kit";
 import { authClient } from "../../lib/auth";
 import { errorMessage } from "../../lib/format";
+import { restaurantDisplayName } from "../../lib/restaurant-name";
 import { useReviewActions, useReviewerSession, useReviewPlan, useReviewQueue, useReviewRestaurants, useReviewSubscriptions, type PaymentFilter, type QueueCursor } from "../../queries/review";
 
 import { PlatformAccount } from "./account";
@@ -106,7 +107,7 @@ function Workspace({ expiresAt, email }: { expiresAt: Date; email: string }) {
   return <main className="mx-auto min-h-screen max-w-5xl px-4 py-8 sm:px-8">
     <header className="hk-raised mb-4 rounded-2xl p-5 sm:p-7">
       <div className="flex items-start justify-between gap-4">
-        <p className="hk-kicker flex items-center gap-2"><ShieldCheck className="shrink-0" size={17} aria-hidden="true" /> Himalayan Kitchen · Private workspace</p>
+        <p className="hk-kicker flex items-center gap-2"><ShieldCheck className="shrink-0" size={17} aria-hidden="true" /> Mounoon · Private workspace</p>
         <SignOut />
       </div>
       <h1 className="font-display mt-3 text-3xl sm:text-5xl">Platform console</h1>
@@ -158,7 +159,7 @@ function PaymentQueue({ restaurantId }: { restaurantId?: number }) {
   const next = query.data?.next;
   return <section className="grid gap-4">
     <div className="flex flex-wrap items-end justify-between gap-4">
-      <div><h2 className="font-display text-2xl">{query.data?.restaurant ? `Payments · ${query.data.restaurant.name}` : "Payment requests"}</h2>
+      <div><h2 className="font-display text-2xl">{query.data?.restaurant ? `Payments · ${restaurantDisplayName(query.data.restaurant.name)}` : "Payment requests"}</h2>
         {restaurantId && <Link href={platformPayments} className={`${accountLink} mt-1 inline-block text-sm`}>Show payments for all restaurants</Link>}</div>
       <Field label="Payment status"><Select value={status} onChange={(e) => { setStatus(e.currentTarget.value as PaymentFilter); setPages([]); setNotice(""); }}>
         <option value="pending">Pending review</option><option value="all">All statuses</option><option value="approved">Approved</option><option value="rejected">Rejected</option>
@@ -167,14 +168,14 @@ function PaymentQueue({ restaurantId }: { restaurantId?: number }) {
     <p className="text-sm text-[var(--hk-muted)]">Confirm the credit in the receiving bank account. A receipt or a submitted ID alone is not proof of payment.</p>
     {notice && <output className="text-sm font-medium">{notice}</output>}
     {query.isLoading ? <Loading /> : query.isError ? <ErrorBox message={errorMessage(query.error)} onRetry={() => query.refetch()} /> : !query.data?.items.length ? <Empty title="No payment requests match this view" /> : query.data.items.map((row) => <Card key={row.id}>
-      <div className="flex flex-wrap justify-between gap-3"><div className="min-w-0"><h2 className="font-display text-xl">{row.restaurantName}</h2>
+      <div className="flex flex-wrap justify-between gap-3"><div className="min-w-0"><h2 className="font-display text-xl">{restaurantDisplayName(row.restaurantName)}</h2>
         <p className="text-sm text-[var(--hk-muted)]">{row.ownerName} · {nepalTime.format(row.createdAt)} (Nepal time)</p>
         <p className="mt-2 text-sm"><strong>{money(row.amountCents)}</strong> · Submitted ID: <span className="break-all font-mono">{row.reference}</span></p>
         {row.reviewNote && <p className="mt-2 text-sm text-[var(--hk-muted)]">Reason: {row.reviewNote}</p>}
       </div><div className="flex flex-wrap items-start gap-2">
         <StatusBadge tone={row.status === "approved" ? "good" : row.status === "rejected" ? "bad" : "warn"}>{row.status}</StatusBadge>
-        {row.status === "pending" && <><Btn size="sm" onClick={() => { decide.reset(); setSelected({ id: row.id, name: row.restaurantName, action: "approve" }); }}>Review and approve</Btn>
-        <Btn size="sm" variant="secondary" onClick={() => { decide.reset(); setSelected({ id: row.id, name: row.restaurantName, action: "reject" }); }}>Reject</Btn></>}
+        {row.status === "pending" && <><Btn size="sm" onClick={() => { decide.reset(); setSelected({ id: row.id, name: restaurantDisplayName(row.restaurantName) ?? row.restaurantName, action: "approve" }); }}>Review and approve</Btn>
+        <Btn size="sm" variant="secondary" onClick={() => { decide.reset(); setSelected({ id: row.id, name: restaurantDisplayName(row.restaurantName) ?? row.restaurantName, action: "reject" }); }}>Reject</Btn></>}
       </div></div>
     </Card>)}
     <Pager previous={pages.length > 0} next={!!next} onPrevious={() => setPages(pages.slice(0, -1))} onNext={() => next && setPages([...pages, next])} />

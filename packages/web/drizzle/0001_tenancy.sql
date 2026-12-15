@@ -4,7 +4,7 @@ CREATE TABLE `restaurants` (
 	`created_at` integer NOT NULL
 );
 --> statement-breakpoint
-INSERT INTO `restaurants` (`id`, `name`, `created_at`) SELECT 1, COALESCE((SELECT `name` FROM `restaurant_settings` WHERE `id` = 1), 'Himalayan Kitchen'), unixepoch();
+INSERT INTO `restaurants` (`id`, `name`, `created_at`) SELECT 1, COALESCE((SELECT `name` FROM `restaurant_settings` WHERE `id` = 1), 'Mounoon'), unixepoch();
 --> statement-breakpoint
 CREATE TABLE `restaurant_memberships` (
 	`id` integer PRIMARY KEY AUTOINCREMENT NOT NULL,

@@ -5,6 +5,7 @@ import { Btn, ErrorBox, Loading, StatusBadge } from "../../components/kit";
 import { authClient } from "../../lib/auth";
 import { errorMessage } from "../../lib/format";
 import { useRestaurants, useSelectRestaurant } from "../../queries/restaurants";
+import { restaurantDisplayName } from "../../lib/restaurant-name";
 
 export default function RestaurantPicker() {
   const restaurants = useRestaurants();
@@ -34,8 +35,8 @@ export default function RestaurantPicker() {
         <ul className="mt-2 grid gap-2">
           {restaurants.data?.items.map((r) => (
             <li key={r.id} className="flex items-center justify-between gap-3 rounded-lg border border-[var(--hk-line)] p-3">
-              <div className="min-w-0"><p className="break-words font-semibold">{r.name}</p><StatusBadge>{r.role}</StatusBadge></div>
-              <Btn variant="secondary" size="sm" disabled={busy} aria-label={`Open ${r.name}`} onClick={() => open(() => select.mutateAsync({ id: r.id }))}>Open</Btn>
+              <div className="min-w-0"><p className="break-words font-semibold">{restaurantDisplayName(r.name)}</p><StatusBadge>{r.role}</StatusBadge></div>
+              <Btn variant="secondary" size="sm" disabled={busy} aria-label={`Open ${restaurantDisplayName(r.name)}`} onClick={() => open(() => select.mutateAsync({ id: r.id }))}>Open</Btn>
             </li>
           ))}
         </ul>

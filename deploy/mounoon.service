@@ -1,15 +1,15 @@
 [Unit]
-Description=Himalayan Kitchen Bun web server
+Description=Mounoon Bun web server
 Wants=network-online.target
 After=network-online.target
 
 [Service]
 Type=simple
-User=himalayan
-Group=himalayan
-WorkingDirectory=/srv/himalayan-kitchen
+User=mounoon
+Group=mounoon
+WorkingDirectory=/srv/mounoon
 Environment=NODE_ENV=production PORT=3000
-EnvironmentFile=/etc/himalayan-kitchen/app.env
+EnvironmentFile=/etc/mounoon/app.env
 ExecStart=/usr/local/bin/bun --no-env-file packages/web/src/server.ts
 Restart=on-failure
 RestartSec=3

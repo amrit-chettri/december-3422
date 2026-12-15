@@ -1,4 +1,4 @@
-# Deploy Himalayan Kitchen
+# Deploy Mounoon
 
 Use one public HTTPS origin for the React SPA, `/api/*`, and Better Auth cookies. The API is `packages/web/src/api/index.ts` on every target. Vercel serves the Vite output and invokes a thin Node function; a Linux VPS runs the existing Bun server, with either Caddy or Cloudflare Tunnel in front. The app does not deploy directly to Workers or Pages Functions.
 
@@ -50,7 +50,7 @@ Official docs: [Node runtime](https://vercel.com/docs/functions/runtimes/node-js
 
 Use a VPS with SSH/root access, not an assumed shared-host setup. [Prabhu Host's VPS](https://www.prabhuhost.com/vps-hosting/) advertises root access; on a Linux VPS you manage Bun, the persistent service, its environment and port, and TLS. Its [Node.js plan](https://www.prabhuhost.com/nodejs-hosting/) advertises SSH, PM2 and SSL, and its [cPanel guide](https://portal.prabhuhost.com/knowledgebase/30/-Node.js-Application-Setup-Guide-on-Cpanel.html) describes Node app setup. Those are not proof that a specific shared plan supports a persistent **Bun** executable, an app-selected private port, private environment injection and same-origin reverse proxying. This repo does not provide a standalone conventional Node server. Choose a VPS unless the provider confirms all required capabilities on your plan.
 
-1. Install Node.js 24 for build tooling and Bun (1.3.14 used for the clean Vercel build). Put Bun at `/usr/local/bin/bun` or adjust `ExecStart` in the sample unit. Create an unprivileged `himalayan` user/group and check out the repo at `/srv/himalayan-kitchen`, readable and buildable by that user. From that directory as the unprivileged user:
+1. Install Node.js 24 for build tooling and Bun (1.3.14 used for the clean Vercel build). Put Bun at `/usr/local/bin/bun` or adjust `ExecStart` in the sample unit. Create an unprivileged `mounoon` user/group and check out the repo at `/srv/mounoon`, readable and buildable by that user. From that directory as the unprivileged user:
 
    ```sh
    bun install --frozen-lockfile
@@ -58,14 +58,14 @@ Use a VPS with SSH/root access, not an assumed shared-host setup. [Prabhu Host's
    HK_WEB_SURFACE=combined bun run typecheck
    ```
 
-2. Create a root-owned `/etc/himalayan-kitchen/app.env` with mode `0600` using a private server-side editor or your secret manager. Add the runtime names above using `NAME=value` lines, not shell `export` statements. The sample unit sets `NODE_ENV=production` and `PORT=3000`; keep any port override in sync with the proxy.
+2. Create a root-owned `/etc/mounoon/app.env` with mode `0600` using a private server-side editor or your secret manager. Add the runtime names above using `NAME=value` lines, not shell `export` statements. The sample unit sets `NODE_ENV=production` and `PORT=3000`; keep any port override in sync with the proxy.
 
    ```sh
-   sudo install -d -m 0700 /etc/himalayan-kitchen
-   sudo install -m 0644 deploy/himalayan-kitchen.service /etc/systemd/system/
+   sudo install -d -m 0700 /etc/mounoon
+   sudo install -m 0644 deploy/mounoon.service /etc/systemd/system/
    sudo systemctl daemon-reload
-   sudo systemctl enable --now himalayan-kitchen
-   sudo journalctl -u himalayan-kitchen -n 100 --no-pager
+   sudo systemctl enable --now mounoon
+   sudo journalctl -u mounoon -n 100 --no-pager
    curl --fail http://127.0.0.1:3000/api/health
    ```
 
@@ -78,7 +78,7 @@ Use a VPS with SSH/root access, not an assumed shared-host setup. [Prabhu Host's
    node deploy/smoke.mjs https://restaurant.example.com
    ```
 
-   For Cloudflare Tunnel, skip public Caddy/DNS setup and use the next section instead. To update the app, install with the frozen lockfile, rebuild with the same surface, and run `sudo systemctl restart himalayan-kitchen`; rerun the smoke check. The service runs `bun --no-env-file packages/web/src/server.ts`, without relying on the Runable preview process manager.
+   For Cloudflare Tunnel, skip public Caddy/DNS setup and use the next section instead. To update the app, install with the frozen lockfile, rebuild with the same surface, and run `sudo systemctl restart mounoon`; rerun the smoke check. The service runs `bun --no-env-file packages/web/src/server.ts`, without relying on the Runable preview process manager.
 
 Official docs: [Caddy reverse proxy](https://caddyserver.com/docs/caddyfile/directives/reverse_proxy), [Caddy automatic HTTPS](https://caddyserver.com/docs/automatic-https).
 

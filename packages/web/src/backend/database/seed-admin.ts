@@ -13,7 +13,7 @@ if (backendFrom(process.env).backend !== "turso") throw new Error("Legacy seed c
 const { db } = await import("../../api/database/__client");
 
 async function ensureOwner(userId: string) {
-  await db.insert(s.restaurants).values({ id: RID, name: "Himalayan Kitchen" }).onConflictDoNothing();
+  await db.insert(s.restaurants).values({ id: RID, name: "Mounoon" }).onConflictDoNothing();
   await db
     .insert(s.restaurantMemberships)
     .values({ restaurantId: RID, userId, role: "owner" })

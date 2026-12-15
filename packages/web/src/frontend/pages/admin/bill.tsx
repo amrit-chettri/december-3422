@@ -4,6 +4,7 @@ import { AdminLayout } from "../../components/admin-layout";
 import { Btn, ErrorBox, Loading, money } from "../../components/kit";
 import { useSessionBill } from "../../queries/admin-tables";
 import { dateTime, errorMessage } from "../../lib/format";
+import { restaurantDisplayName } from "../../lib/restaurant-name";
 
 /**
  * Bill view. Print and Download both use the browser's print dialog; choose
@@ -40,7 +41,7 @@ function Bill() {
       {d && (
         <article className="hk-raised hk-receipt mx-auto max-w-md rounded-xl p-5 sm:p-8 print:p-0" aria-label="Bill">
           <header className="text-center">
-            <h1 className="font-display text-3xl font-bold">{d.restaurant.name}</h1>
+            <h1 className="font-display text-3xl font-bold">{restaurantDisplayName(d.restaurant.name)}</h1>
             {d.restaurant.tagline && <p className="text-sm text-[var(--hk-muted)]">{d.restaurant.tagline}</p>}
             {d.restaurant.address && <p className="text-xs text-[var(--hk-muted)]">{d.restaurant.address}</p>}
             {d.restaurant.phone && <p className="text-xs text-[var(--hk-muted)]">{d.restaurant.phone}</p>}

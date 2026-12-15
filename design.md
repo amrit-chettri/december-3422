@@ -1,4 +1,4 @@
-# Himalayan Kitchen — Design
+# Mounoon — Design
 
 ## Visual system
 Airy blue and white throughout the web experience: customer storefront, staff dashboards, and platform owner screens. Use a powder-blue canvas (`#edf5ff`), near-white raised surfaces, deep navy ink (`#132841`), slate secondary text (`#4b607a`), and a strong blue primary (`#2052ad`). Burgundy/red is reserved for errors and destructive actions. Green, amber, and red status indicators remain recognizable and include text.
@@ -14,7 +14,7 @@ Self-hosted Inter Variable, with a system fallback. 400 for descriptions, 550–
 - Staff: raised, icon-led sidebar on desktop; horizontal navigation on mobile. Group metrics, forms and data in reusable surfaces.
 - Platform: separate owner sign-in/setup and authenticator steps, a high-contrast console header, and a recessed navigation rail. Keep All restaurants first and Account settings separate.
 - Shared sign-in screens: raised cards, inset fields, clear primary action. Honor reduced motion.
-- Restaurant staff sign-in and signup: use the RestoFlow split hero and raised account card on desktop. On narrow screens, prioritize the form, stack registration fields and recovery questions, and keep header and controls within the viewport.
+- Restaurant staff sign-in and signup: use the Mounoon split hero and raised account card on desktop. On narrow screens, prioritize the form, stack registration fields and recovery questions, and keep header and controls within the viewport.
 
 ## Behavioral invariants
 This redesign is frontend-only. Keep URLs, role gates, MFA, data, prices, cart/checkout behavior, billing/payment review, and printable receipts intact. Keep responsive layouts and meaningful table availability colors.

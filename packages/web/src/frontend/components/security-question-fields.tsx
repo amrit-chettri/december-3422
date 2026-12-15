@@ -18,7 +18,7 @@ export function SecurityQuestionFields({ value, onChange }: { value: SecurityDra
       {value.map((row, i) => {
         const update = (next: SecurityDraft) => onChange(value.map((x, j) => j === i ? next : x));
         return (
-          <div key={i} className="auth-security-row grid gap-2 rounded-lg bg-[var(--hk-paper)] p-3">
+          <div key={i} className="auth-security-row grid gap-2 rounded-lg p-3">
             <Field label={`Security question ${i + 1}`}>
               <Select aria-label={`Security question ${i + 1}`} required value={row.questionId} onChange={(e) => update({ questionId: e.target.value as QuestionId, answer: "" })}>
                 <option value="">Choose a question</option>

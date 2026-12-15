@@ -47,7 +47,7 @@ export function PlatformSetup() {
       <Btn type="submit" disabled={start.isPending}>{start.isPending ? "Checking…" : "Continue"}</Btn>
     </form> : <form onSubmit={enroll} className="mt-5 grid gap-4">
       <div className="hk-inset rounded-xl p-4 text-sm">
-        <p>Add an account manually in your authenticator app. Name it <strong>Himalayan Kitchen Platform</strong>, choose time-based, and enter this private key:</p>
+        <p>Add an account manually in your authenticator app. Name it <strong>Mounoon Platform</strong>, choose time-based, and enter this private key:</p>
         <code className="mt-2 block break-all select-all text-[var(--hk-ink)]">{invite.setupKey}</code>
       </div>
       <SecretField label="New password (at least 16 characters)" name="password" autoComplete="new-password" minLength={16} maxLength={128} required />

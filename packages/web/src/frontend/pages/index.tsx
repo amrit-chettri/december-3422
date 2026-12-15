@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { storefrontCheckout, storefrontMenu, useStorefrontId } from "../lib/storefront";
 import { useRestaurant } from "../queries/public";
 import { PublicLayout } from "../components/public-layout";
+import { restaurantDisplayName } from "../lib/restaurant-name";
 
 const photos = {
   momo: "/images/momo.webp",
@@ -57,7 +58,7 @@ function Home() {
         <section className="home-hero" aria-labelledby="home-title">
           <div className="home-hero-copy">
             <p className="home-kicker">Fresh from our kitchen</p>
-            <h1 id="home-title">{r?.name ?? "Himalayan Kitchen"}</h1>
+            <h1 id="home-title">{restaurantDisplayName(r?.name) ?? "Mounoon"}</h1>
             <p className="home-hero-tagline">{r?.tagline || "Handmade momos, fragrant curries and spices from the roof of the world."}</p>
             <p className="home-hero-description">
               Order for your table or takeaway. Browse the menu, choose your favorites, and send your order straight to our kitchen.

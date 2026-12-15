@@ -49,7 +49,7 @@ async function main() {
     if (!z.string().min(16).max(128).safeParse(password).success || password !== await hidden("Confirm password: ")) throw new Error("Password length or confirmation invalid.");
     const seed = randomBytes(24).toString("base64url");
     const otp = createOTP(seed);
-    const uri = otp.url("Himalayan Kitchen Review", email);
+    const uri = otp.url("Mounoon Review", email);
     process.stderr.write(`Add this setup key to your authenticator (time-based, 6 digits, 30 seconds). Keep it private.\n${new URL(uri).searchParams.get("secret")}\n`);
     const code = await hidden("Enter a code from your authenticator to confirm: ");
     if (!/^\d{6}$/.test(code) || !constantTimeEqual(await otp.totp(), code)) throw new Error("Authenticator confirmation failed. No account was created.");

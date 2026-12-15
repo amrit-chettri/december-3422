@@ -1,11 +1,12 @@
 import { useState } from "react";
 import { Link } from "wouter";
-import { QrCode } from "lucide-react";
+import { Download, QrCode } from "lucide-react";
 import { useCurrentRestaurant } from "../../queries/restaurants";
 import { AdminLayout } from "../../components/admin-layout";
 import { Btn, Card, ErrorBox, Loading, money, Select } from "../../components/kit";
 import { useSales } from "../../queries/admin-reports";
 import { errorMessage } from "../../lib/format";
+import { restaurantDisplayName } from "../../lib/restaurant-name";
 
 function Reports() {
   const [days, setDays] = useState(1);
@@ -19,9 +20,10 @@ function Reports() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold">Sales reports</h1>
+          {restaurant?.name && <p className="text-sm font-semibold text-[var(--hk-muted)]">{restaurantDisplayName(restaurant.name)}</p>}
           <p className="text-sm text-[var(--hk-muted)]">Nepal time · Gross item sales before discounts and tax, not payments received. Cancelled orders excluded.</p>
         </div>
-        <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+        <div className="no-print flex w-full flex-wrap gap-2 sm:w-auto">
           <Select aria-label="Period" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-full sm:w-48">
             <option value={1}>Today’s collection</option>
             <option value={7}>Last 7 days</option>
@@ -30,8 +32,10 @@ function Reports() {
             <option value={90}>Last 90 days</option>
           </Select>
           <Btn className="w-full sm:w-auto" variant="secondary" onClick={() => q.refetch()} disabled={q.isFetching}>Refresh</Btn>
+          {restaurant?.role === "owner" && <Btn className="w-full sm:w-auto" onClick={() => window.print()} disabled={!d || q.isFetching}><Download size={16} aria-hidden="true" />Download PDF</Btn>}
         </div>
       </div>
+      {restaurant?.role === "owner" && <p className="no-print mt-2 text-xs text-[var(--hk-muted)]">Choose “Save as PDF” in the print dialog.</p>}
       {q.isLoading && <Loading />}
       {q.isError && <div className="mt-6"><ErrorBox message={errorMessage(q.error)} onRetry={() => q.refetch()} /></div>}
       {d && (
@@ -69,7 +73,7 @@ function Reports() {
         </div>
       )}
       {restaurant?.role === "owner" && (
-        <Card className="mt-6 flex flex-wrap items-center justify-between gap-4">
+        <Card className="no-print mt-6 flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="font-display text-xl">Dine-in payments</h2>
             <p className="mt-1 text-sm text-[var(--hk-muted)]">Show your restaurant’s payment QR after a guest finalizes their table bill.</p>

@@ -6,6 +6,7 @@ import { authClient } from "../../lib/auth";
 import { errorMessage } from "../../lib/format";
 import { useBillingStatus, useSubmitPayment } from "../../queries/billing";
 import { useCurrentRestaurant } from "../../queries/restaurants";
+import { restaurantDisplayName } from "../../lib/restaurant-name";
 
 const date = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Kathmandu" });
 const labels = { active: "Active", grandfathered: "Existing access", pending: "Access locked", expired: "Expired", terminated: "Access terminated" };
@@ -27,7 +28,7 @@ export default function Billing() {
     submit.mutate({ planVersion: plan.version, reference: String(fields.get("reference")) });
   }
   return (
-    <AccountCard title={current.data?.name ?? "Restaurant billing"} subtitle="Annual access · Manual bank QR verification">
+    <AccountCard title={restaurantDisplayName(current.data?.name) ?? "Restaurant billing"} subtitle="Annual access · Manual bank QR verification">
       {state && <div className="mt-4"><StatusBadge>{state === "pending" && request?.status === "pending" ? "Payment under review" : labels[state]}</StatusBadge></div>}
       {!isOwner ? <p className="mt-4 text-sm">Contact your restaurant owner to manage payment or renew access.</p> : (
         <>

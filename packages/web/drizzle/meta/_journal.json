@@ -64,6 +64,13 @@
       "when": 1796122300000,
       "tag": "0008_payment_qr_versions",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1797326825564,
+      "tag": "0009_rename_default_restaurant",
+      "breakpoints": true
     }
   ]
 }

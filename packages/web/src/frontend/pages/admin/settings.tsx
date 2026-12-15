@@ -3,6 +3,7 @@ import { AdminLayout } from "../../components/admin-layout";
 import { Btn, Card, ErrorBox, Field, Input, Loading } from "../../components/kit";
 import { useAdminSettings, useSaveSettings } from "../../queries/admin-settings";
 import { errorMessage } from "../../lib/format";
+import { restaurantDisplayName } from "../../lib/restaurant-name";
 
 function Settings() {
   const q = useAdminSettings();
@@ -51,7 +52,7 @@ function Settings() {
       {q.data && (
         <Card className="mt-6 max-w-2xl">
           <form onSubmit={submit} className="grid gap-4 md:grid-cols-2">
-            <div className="md:col-span-2"><Field label="Restaurant name"><Input value={form.name ?? ""} onChange={set("name")} maxLength={100} required /></Field></div>
+            <div className="md:col-span-2"><Field label="Restaurant name"><Input value={restaurantDisplayName(form.name) ?? ""} onChange={set("name")} maxLength={100} required /></Field></div>
             <div className="md:col-span-2"><Field label="Tagline"><Input value={form.tagline ?? ""} onChange={set("tagline")} maxLength={160} /></Field></div>
             <div className="md:col-span-2"><Field label="Address"><Input value={form.address ?? ""} onChange={set("address")} maxLength={300} /></Field></div>
             <Field label="Phone"><Input value={form.phone ?? ""} onChange={set("phone")} maxLength={40} /></Field>

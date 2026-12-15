@@ -1,6 +1,6 @@
 {
     "id": "website",
-    "name": "Himalayan Kitchen",
+    "name": "Mounoon",
     "description": "A template for building a React application with Vite, Hono, and Cloudflare Workers",
     "url": "https://example.com",
     "hostname": "xyz.runable.site",

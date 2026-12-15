@@ -27,10 +27,10 @@ if (backendFrom(process.env).backend !== "turso") throw new Error("Legacy seed c
 const { db } = await import("../../api/database/__client");
 
 async function main() {
-  await db.insert(s.restaurants).values({ id: RID, name: "Himalayan Kitchen" }).onConflictDoNothing();
+  await db.insert(s.restaurants).values({ id: RID, name: "Mounoon" }).onConflictDoNothing();
   await db
     .insert(s.restaurantSettings)
-    .values({ restaurantId: RID, name: "Himalayan Kitchen", tagline: "", address: "", phone: "", currency: "NPR", taxRateBps: 0 })
+    .values({ restaurantId: RID, name: "Mounoon", tagline: "", address: "", phone: "", currency: "NPR", taxRateBps: 0 })
     .onConflictDoNothing();
 
   const existingItems = await db

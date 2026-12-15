@@ -1,4 +1,4 @@
-# Himalayan Kitchen web app
+# Mounoon web app
 
 This Bun and Turborepo project ships only the web app in `packages/web`.
 
@@ -17,7 +17,7 @@ The [web package](packages/web/README.md) separates frontend, backend, and share
 
 For local development, keep secrets in the root `.env` file. The `VITE_` prefix exposes values to the browser, so never use it for secrets. Commands prefixed with `internal:` are for template maintenance.
 
-## Himalayan Kitchen
+## Mounoon
 
 - Staff sign in at `/admin/login` with a phone number and password. Existing email-only admins can select **Use email instead** and add a phone and both recovery answers from **My account**.
 - `/admin/signup` creates an owner account and its restaurant. New restaurants require a separate owner account created through this full form. Sign-in opens the last selected restaurant (or defaults to an owned restaurant, then another membership). `/admin/restaurants` switches between existing memberships only.
@@ -25,6 +25,7 @@ For local development, keep secrets in the root `.env` file. The `VITE_` prefix 
 - The public site serves one restaurant: set `PUBLIC_RESTAURANT_ID` in the root `.env` to select it, or leave it unset to serve the oldest restaurant. Switching the admin dashboard does not change the public restaurant.
 - **Tables & Bills** can add or remove table numbers per restaurant. Occupied tables must be closed first. Removed tables disappear from checkout but keep their billing history; adding the same number restores the table.
 - **Today’s collection** in Sales Reports uses the Nepal calendar day and shows non-cancelled gross item sales, not payments received.
+- Owners can download the selected Sales Reports period as a PDF by choosing **Download PDF** and saving the print dialog as PDF.
 - Menu items do not have an image field. Prices are stored as integer paisa; past orders retain their original prices.
 
 ### Dine-in table payments
@@ -50,7 +51,7 @@ Switching the selector by itself does not copy data, and the app does not dual-w
    ```dotenv
    DATABASE_BACKEND=mongodb
    MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>/
-   MONGODB_DATABASE=himalayan_kitchen
+   MONGODB_DATABASE=mounoon
    ```
 
 3. From `packages/web`, run `bun run db:mongo:init` once, then restart the web process. The command is idempotent and does not change the selected backend, existing records, or Turso. A bad config, failed connection, or missing MongoDB initialization causes startup to fail rather than fall back to Turso. The Drizzle migration and legacy seed commands are Turso-only. The current MongoDB runtime uses storage schema v2; a v1 database must be kept on its original application revision until migrated. Do not reinitialize a v1 source in place.

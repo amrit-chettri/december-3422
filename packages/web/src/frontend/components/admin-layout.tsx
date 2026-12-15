@@ -2,6 +2,7 @@ import { storefrontMenu } from "../lib/storefront";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { authClient } from "../lib/auth";
+import { restaurantDisplayName } from "../lib/restaurant-name";
 import { Btn } from "./kit";
 import { MenuQr } from "./menu-qr";
 import { useCurrentRestaurant } from "../queries/restaurants";
@@ -47,7 +48,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
       <aside className="hk-raised no-print overflow-hidden rounded-xl md:sticky md:top-4 md:flex md:max-h-[calc(100dvh-2rem)] md:min-h-[min(36rem,calc(100dvh-2rem))] md:w-56 md:shrink-0 md:flex-col md:overflow-auto md:rounded-2xl xl:top-6 xl:max-h-[calc(100dvh-3rem)] xl:w-60">
         <div className="flex items-center justify-between gap-3 px-4 py-3 md:block md:px-4 md:pt-5">
           <Link href="/admin" className="flex min-w-0 items-center gap-2.5 rounded-lg">
-            <span className="min-w-0"><span className="hk-kicker block">Staff</span><span className="font-display block truncate leading-tight">{restaurant?.name ?? "Staff dashboard"}</span></span>
+            <span className="min-w-0"><span className="hk-kicker block">Staff</span><span className="font-display block truncate leading-tight">{restaurantDisplayName(restaurant?.name) ?? "Staff dashboard"}</span></span>
           </Link>
           <button
             ref={mobileMenuToggle}
@@ -86,7 +87,7 @@ export function AdminLayout({ children }: { children: ReactNode }) {
           <div className="mx-4 mt-2 grid grid-cols-2 items-center gap-x-3 gap-y-2 border-t border-[var(--hk-line)] py-3 md:mt-auto md:flex md:flex-col md:items-start md:gap-0 md:py-4">
             <p className="col-span-2 truncate text-xs text-[var(--hk-muted)] md:col-span-1">{data?.user.name}</p>
             {restaurant && <Link href={storefrontMenu(restaurant.id)} className="min-w-0 break-words text-xs font-semibold text-[var(--hk-blue)] hover:underline md:mt-2 md:block">Customer menu</Link>}
-            {restaurant?.role === "owner" && <div className="min-w-0"><MenuQr key={restaurant.id} restaurantId={restaurant.id} restaurantName={restaurant.name} /></div>}
+            {restaurant?.role === "owner" && <div className="min-w-0"><MenuQr key={restaurant.id} restaurantId={restaurant.id} restaurantName={restaurantDisplayName(restaurant.name) ?? restaurant.name} /></div>}
             <Link href="/admin/account" className="min-w-0 break-words text-xs font-semibold text-[var(--hk-blue)] hover:underline md:mt-2 md:block">My account</Link>
             {restaurant?.role === "owner" && <Link href="/admin/billing" className="min-w-0 break-words text-xs font-semibold text-[var(--hk-blue)] hover:underline md:mt-2 md:block">Billing</Link>}
             <Btn
