@@ -21,7 +21,7 @@ function Reports() {
         <div>
           <h1 className="font-display text-3xl font-bold">Sales reports</h1>
           {restaurant?.name && <p className="text-sm font-semibold text-[var(--hk-muted)]">{restaurantDisplayName(restaurant.name)}</p>}
-          <p className="text-sm text-[var(--hk-muted)]">Nepal time · Gross item sales before discounts and tax, not payments received. Cancelled orders excluded.</p>
+          <p className="text-sm text-[var(--hk-muted)]"></p>
         </div>
         <div className="no-print flex w-full flex-wrap gap-2 sm:w-auto">
           <Select aria-label="Period" value={days} onChange={(e) => setDays(Number(e.target.value))} className="w-full sm:w-48">
