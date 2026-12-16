@@ -71,7 +71,7 @@ function Tables() {
         <div>
           <h1 className="font-display text-3xl font-bold">Tables & Bills</h1>
           <p className="text-sm text-[var(--hk-muted)]">
-            {q.isFetching && !q.isLoading ? "Updating…" : "Live updates · fallback refresh every 5 seconds."}
+            {q.isFetching && !q.isLoading ? "Updating…" : "Live updates · one-second fallback refresh."}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">

@@ -1,16 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { orpc } from "../lib/api";
 
-/** Live table grid: polls every 5 seconds. */
+/** Live table grid: SSE updates with a one-second fallback refresh. */
 export const useAdminTables = () =>
-  useQuery({ ...orpc.admin.tables.list.queryOptions(), refetchInterval: 5_000 });
+  useQuery({ ...orpc.admin.tables.list.queryOptions(), refetchInterval: 1_000 });
 
 export const useArchivedTables = (enabled: boolean) =>
   useQuery({ ...orpc.admin.tables.archived.queryOptions(), enabled });
 
-/** Table detail with its active session and bill: polls every 5 seconds. */
+/** Table detail with its active session and bill: SSE updates with a one-second fallback refresh. */
 export const useAdminTable = (id: number) =>
-  useQuery({ ...orpc.admin.tables.get.queryOptions({ input: { id } }), refetchInterval: 5_000 });
+  useQuery({ ...orpc.admin.tables.get.queryOptions({ input: { id } }), refetchInterval: 1_000 });
 
 export const useSessionBill = (sessionId: number) =>
   useQuery(orpc.admin.sessions.bill.queryOptions({ input: { id: sessionId } }));

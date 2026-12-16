@@ -66,7 +66,7 @@ function Orders() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-3xl font-bold">Orders</h1>
-          <p className="text-sm text-[var(--hk-muted)]">Live updates · fallback refresh every 5 seconds.</p>
+          <p className="text-sm text-[var(--hk-muted)]">Live updates · one-second fallback refresh.</p>
         </div>
         <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:gap-3">
           <Select aria-label="Filter by status" value={status} onChange={(e) => setStatus(e.target.value as Status | "")} className="w-full sm:w-40">
