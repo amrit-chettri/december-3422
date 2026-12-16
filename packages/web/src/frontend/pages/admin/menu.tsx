@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AdminLayout } from "../../components/admin-layout";
 import { Btn, Card, ErrorBox, Field, Input, Loading, money, StatusBadge } from "../../components/kit";
+import { pageItems, Pagination } from "../../components/pagination";
 import { useAdminMenu, useMenuMutations } from "../../queries/admin-menu";
 import { errorMessage } from "../../lib/format";
 
@@ -13,6 +14,11 @@ function MenuAdmin() {
   const m = useMenuMutations();
   const [draft, setDraft] = useState<Draft | null>(null);
   const [error, setError] = useState("");
+  const [page, setPage] = useState(1);
+  const items = q.data ?? [];
+  const pagedItems = pageItems(items, page);
+
+  useEffect(() => setPage((current) => Math.min(current, pagedItems.pageCount)), [pagedItems.pageCount]);
 
   const save = async () => {
     if (!draft) return;
@@ -33,6 +39,7 @@ function MenuAdmin() {
     try {
       if (draft.id) await m.update.mutateAsync({ id: draft.id, ...body });
       else await m.create.mutateAsync(body);
+      if (!draft.id) setPage(1);
       setDraft(null);
     } catch (e) {
       setError(errorMessage(e));
@@ -91,7 +98,7 @@ function MenuAdmin() {
               <tr><th className="px-4 py-3">Item</th><th className="px-4 py-3">Category</th><th className="px-4 py-3 text-right">Price</th><th className="px-4 py-3">Status</th><th className="px-4 py-3"><span className="sr-only">Actions</span></th></tr>
             </thead>
             <tbody className="divide-y divide-[var(--hk-line)]">
-              {q.data.map((i) => (
+              {pagedItems.items.map((i) => (
                 <tr key={i.id}>
                   <td className="px-4 py-3"><p className="font-semibold">{i.name}</p><p className="text-xs text-[var(--hk-muted)]">{i.description}</p></td>
                   <td className="px-4 py-3">{i.category}</td>
@@ -113,6 +120,7 @@ function MenuAdmin() {
           </datalist>
         </div>
       )}
+      {q.data && items.length > 0 && <Pagination page={pagedItems.currentPage} totalItems={items.length} onPageChange={setPage} />}
     </AdminLayout>
   );
 }

@@ -2,6 +2,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "wouter";
 import { AdminLayout } from "../../components/admin-layout";
 import { Btn, Empty, ErrorBox, Field, Input, Loading, Modal, money, Select, TableStatusPill, type TableStatusKey } from "../../components/kit";
+import { pageItems, Pagination } from "../../components/pagination";
 import { useAdminTables, useArchivedTables, useCreateTable, useRemoveTable } from "../../queries/admin-tables";
 import { timeOnly, errorMessage } from "../../lib/format";
 
@@ -15,9 +16,11 @@ function Tables() {
   const [removing, setRemoving] = useState<{ id: number; tableNumber: number } | null>(null);
   const [showArchived, setShowArchived] = useState(false);
   const archived = useArchivedTables(showArchived);
+  const [archivedPage, setArchivedPage] = useState(1);
   const [notice, setNotice] = useState("");
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
+  const [page, setPage] = useState(1);
 
   const tables = useMemo(() => {
     const term = search.trim();
@@ -34,6 +37,8 @@ function Tables() {
     for (const t of q.data ?? []) c[t.activeSession ? "occupied" : (t.status as TableStatusKey)]++;
     return c;
   }, [q.data]);
+  const pagedTables = pageItems(tables, page);
+  const pagedArchived = pageItems(archived.data ?? [], archivedPage);
 
   function addTable(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -43,6 +48,7 @@ function Tables() {
         setTableNumber("");
         setSearch("");
         setFilter("all");
+        setPage(1);
         setNotice(`Table ${table.tableNumber} added.`);
       },
     });
@@ -74,10 +80,10 @@ function Tables() {
             placeholder="Search table no."
             inputMode="numeric"
             value={search}
-            onChange={(e) => setSearch(e.target.value.replace(/\D/g, ""))}
+            onChange={(e) => { setSearch(e.target.value.replace(/\D/g, "")); setPage(1); }}
             className="w-40"
           />
-          <Select aria-label="Filter by status" value={filter} onChange={(e) => setFilter(e.target.value as Filter)} className="w-44">
+          <Select aria-label="Filter by status" value={filter} onChange={(e) => { setFilter(e.target.value as Filter); setPage(1); }} className="w-44">
             <option value="all">All ({q.data?.length ?? 0})</option>
             <option value="available">Available ({counts.available})</option>
             <option value="occupied">Occupied ({counts.occupied})</option>
@@ -108,7 +114,7 @@ function Tables() {
       )}
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {tables.map((t) => {
+        {pagedTables.items.map((t) => {
           const status: TableStatusKey = t.activeSession ? "occupied" : (t.status as TableStatusKey);
           const s = t.activeSession;
           return (
@@ -150,8 +156,9 @@ function Tables() {
           );
         })}
       </div>
+      {tables.length > 0 && <Pagination page={pagedTables.currentPage} totalItems={tables.length} onPageChange={setPage} />}
       <section className="mt-6">
-        <Btn variant="secondary" aria-expanded={showArchived} onClick={() => setShowArchived(!showArchived)}>{showArchived ? "Hide removed tables" : "Show removed tables"}</Btn>
+        <Btn variant="secondary" aria-expanded={showArchived} onClick={() => { setShowArchived(!showArchived); setArchivedPage(1); }}>{showArchived ? "Hide removed tables" : "Show removed tables"}</Btn>
         {showArchived && (
           <div className="mt-3">
             {archived.isLoading && <Loading label="Loading removed tables…" />}
@@ -159,9 +166,10 @@ function Tables() {
             {archived.data?.length === 0 && <p className="text-sm text-[var(--hk-muted)]">No removed tables.</p>}
             {archived.data && archived.data.length > 0 && (
               <ul className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {archived.data.map((t) => <li key={t.id}><Link className="block rounded-lg border border-[var(--hk-line)] bg-white p-3 text-sm font-semibold hover:underline" href={`/admin/tables/${t.id}`}>Table {t.tableNumber} · View history</Link></li>)}
+                {pagedArchived.items.map((t) => <li key={t.id}><Link className="block rounded-lg border border-[var(--hk-line)] bg-white p-3 text-sm font-semibold hover:underline" href={`/admin/tables/${t.id}`}>Table {t.tableNumber} · View history</Link></li>)}
               </ul>
             )}
+            {archived.data && archived.data.length > 0 && <Pagination page={pagedArchived.currentPage} totalItems={archived.data.length} onPageChange={setArchivedPage} />}
           </div>
         )}
       </section>

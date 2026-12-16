@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import type { LucideIcon } from "lucide-react";
 import { PublicLayout } from "../components/public-layout";
 import { Btn, Empty, ErrorBox, Loading, money } from "../components/kit";
+import { PAGE_SIZE, pageItems, Pagination } from "../components/pagination";
 import { useCart } from "../lib/cart";
 import { storefrontCheckout, storefrontOrder, useStorefrontId } from "../lib/storefront";
 import { readTableReceipt } from "../lib/table-receipt";
@@ -52,6 +53,7 @@ function Menu() {
   const receipt = readTableReceipt(restaurantId);
   const cart = useCart();
   const [selectedCategory, setSelectedCategory] = useState<CategoryId>();
+  const [page, setPage] = useState(1);
   const categorySection = useRef<HTMLElement>(null);
   const checkoutPath = storefrontCheckout(restaurantId);
 
@@ -60,6 +62,7 @@ function Menu() {
   }, [selectedCategory]);
 
   const categorized = menu.data?.filter((item) => categoryFor(item.category) === selectedCategory) ?? [];
+  const pagedItems = pageItems(categorized, page);
   const categoryCounts = new Map<CategoryId, number>(categories.map((category) => [
     category.id,
     menu.data?.filter((item) => categoryFor(item.category) === category.id).length ?? 0,
@@ -67,10 +70,12 @@ function Menu() {
 
   function chooseCategory(id: CategoryId) {
     setSelectedCategory(id);
+    setPage(1);
   }
 
   function showCategories() {
     setSelectedCategory(undefined);
+    setPage(1);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
@@ -137,7 +142,7 @@ function Menu() {
 
             {menu.data && categorized.length === 0 && <Empty title="No items in this category yet" hint="Please check back soon." />}
             <ul className="menu-item-list">
-              {categorized.map((item) => {
+              {pagedItems.items.map((item) => {
                 const quantity = cart.lines.find((line) => line.menuItemId === item.id)?.quantity ?? 0;
                 return (
                   <li key={item.id} className="menu-item-row">
@@ -163,6 +168,7 @@ function Menu() {
                 );
               })}
             </ul>
+            {categorized.length > PAGE_SIZE && <Pagination page={pagedItems.currentPage} totalItems={categorized.length} onPageChange={setPage} />}
           </section>
         )}
 

@@ -66,6 +66,7 @@ test("same-site review is MFA-gated and separate origins isolate sessions and AP
   }
   try {
     await migrate(db, { migrationsFolder: join(import.meta.dir, "../drizzle") });
+    await db.insert(schema.restaurants).values(Array.from({ length: 10 }, (_, index) => ({ name: `Pagination fixture ${index + 1}` })));
     const now = new Date();
     const staffId = crypto.randomUUID();
     await db.insert(schema.user).values({ id: staffId, name: "Staff", email: staffEmail, role: "admin", phoneNumber: "+15550009901", createdAt: now, updatedAt: now });
@@ -133,7 +134,11 @@ test("same-site review is MFA-gated and separate origins isolate sessions and AP
     expect((await rpc(platform, "review/verify", { code: await otp.hotp(Math.floor(Date.now() / 30_000)) }, { Cookie: owner })).status).toBe(200);
     const listing = await rpc(platform, "review/restaurants", {}, { Cookie: owner });
     expect(listing.status).toBe(200);
-    expect((await listing.json()).json.items.some((item: { id: number }) => item.id === 1)).toBe(true);
+    const listingPage = (await listing.json()).json;
+    expect(listingPage.items).toHaveLength(10);
+    expect(listingPage.next).toBeNumber();
+    const listingNext = await rpc(platform, "review/restaurants", { before: listingPage.next }, { Cookie: owner });
+    expect((await listingNext.json()).json.items).toContainEqual(expect.objectContaining({ id: 1 }));
     expect((await rpc(platform, "review/queue", {}, { Cookie: owner })).status).toBe(200);
     expect((await rpc(platform, "review/subscriptions", {}, { Cookie: owner })).status).toBe(200);
     expect((await rpc(platform, "review/plan", undefined, { Cookie: owner })).status).toBe(200);
@@ -143,7 +148,10 @@ test("same-site review is MFA-gated and separate origins isolate sessions and AP
     expect((await rpc(combined, "review/verify", { code: await otp.hotp(nextCounter) }, { Cookie: combinedReviewer })).status).toBe(200);
     const combinedListing = await rpc(combined, "review/restaurants", {}, { Cookie: combinedReviewer });
     expect(combinedListing.status).toBe(200);
-    expect((await combinedListing.json()).json.items).toContainEqual(expect.objectContaining({ id: 1 }));
+    const combinedPage = (await combinedListing.json()).json;
+    expect(combinedPage.items).toHaveLength(10);
+    const combinedNext = await rpc(combined, "review/restaurants", { before: combinedPage.next }, { Cookie: combinedReviewer });
+    expect((await combinedNext.json()).json.items).toContainEqual(expect.objectContaining({ id: 1 }));
     // A request submitted by the staff site appears on the owner site, and
     // its approval changes access on the staff site without any replication.
     await db.update(schema.restaurantAccess).set({ grandfathered: false }).where(eq(schema.restaurantAccess.restaurantId, 1));

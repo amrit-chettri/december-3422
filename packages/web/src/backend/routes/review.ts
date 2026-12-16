@@ -25,7 +25,7 @@ const verified = reviewer.use(async ({ context, next }) => {
   await requireReviewerGrant(db, context.reviewer);
   return next();
 });
-const pageSize = 25;
+const pageSize = 10;
 const note = z.string().trim().min(3).max(300);
 const amount = z.number().int().min(100).max(100_000_000);
 

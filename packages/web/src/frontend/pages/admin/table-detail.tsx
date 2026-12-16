@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "wouter";
 import { AdminLayout } from "../../components/admin-layout";
 import { Btn, Card, ErrorBox, Input, Loading, Modal, money, StatusBadge, TableStatusPill, type TableStatusKey } from "../../components/kit";
+import { pageItems, Pagination } from "../../components/pagination";
 import { useAdminTable, useCloseSession, useSetDiscount, useSetTableStatus, useUpdateOrderStatus } from "../../queries/admin-tables";
 import { dateTime, errorMessage, timeOnly } from "../../lib/format";
 
@@ -24,6 +25,14 @@ function TableDetail() {
   const updateOrder = useUpdateOrderStatus();
   const [confirmClose, setConfirmClose] = useState(false);
   const [discountInput, setDiscountInput] = useState("");
+  const [orderPage, setOrderPage] = useState(1);
+  const [sessionPage, setSessionPage] = useState(1);
+  const pastSessions = q.data?.sessions.filter((x) => x.sessionStatus === "closed") ?? [];
+  const pagedOrders = pageItems(q.data?.current?.orders ?? [], orderPage);
+  const pagedSessions = pageItems(pastSessions, sessionPage);
+
+  useEffect(() => setOrderPage((page) => Math.min(page, pagedOrders.pageCount)), [pagedOrders.pageCount]);
+  useEffect(() => setSessionPage((page) => Math.min(page, pagedSessions.pageCount)), [pagedSessions.pageCount]);
 
   if (q.isLoading) return <AdminLayout><Loading /></AdminLayout>;
   if (q.isError || !q.data) {
@@ -37,7 +46,6 @@ function TableDetail() {
 
   const { table, sessions, current } = q.data;
   const status: TableStatusKey = current ? "occupied" : (table.status as TableStatusKey);
-  const pastSessions = sessions.filter((x) => x.sessionStatus === "closed");
   const mutationError = [closeSession, setDiscount, setStatus, updateOrder].find((m) => m.isError);
 
   return (
@@ -88,7 +96,7 @@ function TableDetail() {
               <h2 className="font-display mb-3 text-xl">Orders</h2>
               {current.orders.length === 0 && <p className="text-sm text-[var(--hk-muted)]">No orders yet.</p>}
               <div className="space-y-3">
-                {current.orders.map((o) => {
+                {pagedOrders.items.map((o) => {
                   const s = o.status as OrderStatus;
                   return (
                     <Card key={o.id} className={s === "cancelled" ? "opacity-60" : ""}>
@@ -119,6 +127,7 @@ function TableDetail() {
                   );
                 })}
               </div>
+              {current.orders.length > 0 && <Pagination page={pagedOrders.currentPage} totalItems={current.orders.length} onPageChange={setOrderPage} />}
             </section>
           </div>
 
@@ -166,7 +175,7 @@ function TableDetail() {
           <p className="text-sm text-[var(--hk-muted)]">No closed sessions for this table yet.</p>
         ) : (
           <ul className="hk-raised divide-y divide-[var(--hk-line)] rounded-xl">
-            {pastSessions.map((s) => (
+            {pagedSessions.items.map((s) => (
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 text-sm">
                 <span className="min-w-0 flex-1 break-words">Session #{s.sessionNumber} · {dateTime(s.startedAt)} → {dateTime(s.closedAt)} · {s.orderCount} orders</span>
                 <span className="flex shrink-0 items-center gap-4">
@@ -177,6 +186,7 @@ function TableDetail() {
             ))}
           </ul>
         )}
+        {pastSessions.length > 0 && <Pagination page={pagedSessions.currentPage} totalItems={pastSessions.length} onPageChange={setSessionPage} />}
       </section>
 
       <Modal open={confirmClose} title="Close this session?" onClose={() => { if (!closeSession.isPending) setConfirmClose(false); }}>
