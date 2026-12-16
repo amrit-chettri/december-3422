@@ -13,6 +13,7 @@ import {
   setSessionDiscount,
   setTableStatus,
 } from "../services/tables";
+import { publishAdminChanges } from "../services/admin-events";
 
 export const adminTables = {
   list: adminOnly.handler(({ context }) => listTableSummaries(db, context.restaurantId)),
@@ -21,7 +22,11 @@ export const adminTables = {
 
   remove: adminOnly
     .input(z.object({ id: z.number().int().positive() }))
-    .handler(({ input, context }) => removeTable(db, context.restaurantId, input.id)),
+    .handler(async ({ input, context }) => {
+      const result = await removeTable(db, context.restaurantId, input.id);
+      publishAdminChanges(context.restaurantId, "tables");
+      return result;
+    }),
 
   get: adminOnly
     .input(z.object({ id: z.number().int().positive() }))
@@ -36,7 +41,11 @@ export const adminTables = {
 
   create: adminOnly
     .input(z.object({ tableNumber: z.number().int().min(1).max(999) }))
-    .handler(({ input, context }) => createTable(db, context.restaurantId, input)),
+    .handler(async ({ input, context }) => {
+      const result = await createTable(db, context.restaurantId, input);
+      publishAdminChanges(context.restaurantId, "tables");
+      return result;
+    }),
 
   /** Manual status change: available <-> reserved only. Occupied is derived from sessions. */
   update: adminOnly
@@ -46,7 +55,11 @@ export const adminTables = {
         status: z.enum(["available", "reserved"]),
       }),
     )
-    .handler(({ input, context }) => setTableStatus(db, context.restaurantId, input)),
+    .handler(async ({ input, context }) => {
+      const result = await setTableStatus(db, context.restaurantId, input);
+      publishAdminChanges(context.restaurantId, "tables");
+      return result;
+    }),
 
   sessions: adminOnly
     .input(z.object({ id: z.number().int().positive() }))
@@ -65,7 +78,11 @@ export const adminSessions = {
 
   close: adminOnly
     .input(z.object({ id: z.number().int().positive() }))
-    .handler(({ input, context }) => closeSession(db, context.restaurantId, input.id)),
+    .handler(async ({ input, context }) => {
+      const result = await closeSession(db, context.restaurantId, input.id);
+      publishAdminChanges(context.restaurantId, "tables");
+      return result;
+    }),
 
   setDiscount: adminOnly
     .input(
@@ -74,7 +91,9 @@ export const adminSessions = {
         discountCents: z.number().int().min(0).max(100_000_000),
       }),
     )
-    .handler(({ input, context }) =>
-      setSessionDiscount(db, context.restaurantId, { sessionId: input.id, discountCents: input.discountCents }),
-    ),
+    .handler(async ({ input, context }) => {
+      const result = await setSessionDiscount(db, context.restaurantId, { sessionId: input.id, discountCents: input.discountCents });
+      publishAdminChanges(context.restaurantId, "tables");
+      return result;
+    }),
 };

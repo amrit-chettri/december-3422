@@ -6,6 +6,7 @@ import { restaurantDisplayName } from "../lib/restaurant-name";
 import { Btn } from "./kit";
 import { MenuQr } from "./menu-qr";
 import { useCurrentRestaurant } from "../queries/restaurants";
+import { useAdminRealtime } from "../queries/admin-realtime";
 import { ChartNoAxesColumn, ClipboardList, LayoutDashboard, Menu, QrCode, Settings, Table2, Users, UtensilsCrossed, X } from "lucide-react";
 
 const NAV = [
@@ -24,6 +25,8 @@ export function AdminLayout({ children }: { children: ReactNode }) {
   const { data } = authClient.useSession();
   const { data: restaurant } = useCurrentRestaurant();
   const [location] = useLocation();
+  const realtimePage = location === "/admin/orders" || location === "/admin/tables" || /^\/admin\/tables\/\d+$/.test(location);
+  useAdminRealtime(restaurant?.id, realtimePage && (restaurant?.access === "active" || restaurant?.access === "grandfathered"));
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileMenuToggle = useRef<HTMLButtonElement>(null);
 

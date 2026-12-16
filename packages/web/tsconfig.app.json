@@ -26,6 +26,10 @@
 		"paths": {
 			"@/*": [
 				"./src/frontend/*"
+			],
+			// Bun's isolated install rewrites Hono declaration imports to this lockfile path.
+			".bun/hono@4.12.10/node_modules/hono/*": [
+				"./node_modules/hono/dist/types/*"
 			]
 		}
 	},

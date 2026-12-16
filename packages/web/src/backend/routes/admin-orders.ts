@@ -3,6 +3,7 @@ import { adminOnly } from "../middleware/auth";
 import { db } from "../database/backend";
 import { ORDER_STATUSES, ORDER_TYPES } from "../database/schema";
 import { listOrders, orderSummary, updateOrderStatus } from "../services/orders";
+import { publishAdminChanges } from "../services/admin-events";
 
 export const adminOrders = {
   list: adminOnly
@@ -33,5 +34,9 @@ export const adminOrders = {
         status: z.enum(ORDER_STATUSES),
       }),
     )
-    .handler(({ input, context }) => updateOrderStatus(db, context.restaurantId, input)),
+    .handler(async ({ input, context }) => {
+      const result = await updateOrderStatus(db, context.restaurantId, input);
+      publishAdminChanges(context.restaurantId, "orders", "tables");
+      return result;
+    }),
 };

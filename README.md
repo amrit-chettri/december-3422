@@ -24,6 +24,7 @@ For local development, keep secrets in the root `.env` file. The `VITE_` prefix 
 - Admin requests use the active restaurant stored in the server session and recheck membership. Switching the active restaurant reloads the dashboard to discard old cached data. An already-open tab cannot submit changes against a different restaurant.
 - The public site serves one restaurant: set `PUBLIC_RESTAURANT_ID` in the root `.env` to select it, or leave it unset to serve the oldest restaurant. Switching the admin dashboard does not change the public restaurant.
 - **Tables & Bills** can add or remove table numbers per restaurant. Occupied tables must be closed first. Removed tables disappear from checkout but keep their billing history; adding the same number restores the table.
+- Admin orders and table screens receive live updates over SSE; five-second polling remains as a recovery fallback. The event stream is process-local, so run a single app instance for immediate cross-browser updates; with multiple instances, polling still catches changes.
 - **Today’s collection** in Sales Reports uses the Nepal calendar day and shows non-cancelled gross item sales, not payments received.
 - Owners can download the selected Sales Reports period as a PDF by choosing **Download PDF** and saving the print dialog as PDF.
 - Menu items do not have an image field. Prices are stored as integer paisa; past orders retain their original prices.

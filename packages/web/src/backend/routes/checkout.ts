@@ -6,6 +6,7 @@ import { licensedPublicRestaurantId, storefrontInput, storefrontId } from "../se
 import { placeOrder } from "../services/orders";
 import { customerTableBill, tableReceipt } from "../services/table-payment";
 import { listCheckoutTables } from "../services/tables";
+import { publishAdminChanges } from "../services/admin-events";
 
 const placeOrderInput = z.object({
   restaurantId: storefrontId,
@@ -31,8 +32,12 @@ const billInput = z.object({ restaurantId: storefrontId, orderId: z.number().int
 export const checkout = {
   tableBill: base.input(billInput).handler(async ({ input }) => customerTableBill(db,
     await licensedPublicRestaurantId(db, input.restaurantId), input.orderId, input.receipt, false)),
-  finalizeTableBill: base.input(billInput).handler(async ({ input }) => customerTableBill(db,
-    await licensedPublicRestaurantId(db, input.restaurantId), input.orderId, input.receipt, true)),
+  finalizeTableBill: base.input(billInput).handler(async ({ input }) => {
+    const rid = await licensedPublicRestaurantId(db, input.restaurantId);
+    const result = await customerTableBill(db, rid, input.orderId, input.receipt, true);
+    if (result.state === "finalized") publishAdminChanges(rid, "tables");
+    return result;
+  }),
   /** Tables for the dine-in picker. Only table number and status are exposed. */
   tables: base.input(storefrontInput).handler(async ({ input }) => listCheckoutTables(db, await licensedPublicRestaurantId(db, input?.restaurantId))),
   /**
@@ -48,6 +53,7 @@ export const checkout = {
       ...input,
       tableId: input.orderType === "dine_in" ? input.tableId! : null,
     });
+    publishAdminChanges(rid, "orders", "tables");
     return {
       orderId: result.orderId,
       orderType: result.orderType,

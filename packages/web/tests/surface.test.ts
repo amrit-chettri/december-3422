@@ -83,6 +83,7 @@ test("same-site review is MFA-gated and separate origins isolate sessions and AP
       }
     })();
     const [restaurant, platform, combined] = await Promise.all([start("restaurant"), start("platform"), start("combined")]);
+    expect((await get(restaurant, "/api/admin/events?restaurantId=1")).status).toBe(401);
     expect((await rpc(restaurant, "review/setup/start", { token })).status).toBe(404);
     expect((await rpc(restaurant, "review/restaurants", {})).status).toBe(404);
     expect((await rpc(platform, "account/questions")).status).toBe(404);
@@ -113,6 +114,18 @@ test("same-site review is MFA-gated and separate origins isolate sessions and AP
     expect((await rpc(combined, "review/restaurants", {}, { Cookie: combinedReviewer })).status).toBe(412);
     expect((await rpc(combined, "account/profile", undefined, { Cookie: combinedStaff })).status).toBe(200);
     const staff = cookie(await post(restaurant, "/api/auth/sign-in/phone-number", { phoneNumber: "+15550009901", password }));
+    expect((await rpc(restaurant, "restaurants/select", { id: 1 }, { Cookie: staff })).status).toBe(200);
+    const streamResponse = await get(restaurant, "/api/admin/events?restaurantId=1", { Cookie: staff });
+    expect(streamResponse.status).toBe(200);
+    expect(streamResponse.headers.get("content-type")).toContain("text/event-stream");
+    const streamReader = streamResponse.body!.getReader();
+    const initialStreamChunk = await streamReader.read();
+    expect(new TextDecoder().decode(initialStreamChunk.value)).toContain(": connected");
+    expect((await rpc(restaurant, "admin/tables/create", { tableNumber: 1 }, { Cookie: staff })).status).toBe(200);
+    const tableEventChunk = await streamReader.read();
+    expect(new TextDecoder().decode(tableEventChunk.value)).toContain("event: admin-change\ndata: tables");
+    await streamReader.cancel();
+    expect((await get(restaurant, "/api/admin/events?restaurantId=2", { Cookie: staff })).status).toBe(412);
     const ownerLogin = await signIn(platform, ownerEmail);
     const owner = cookie(ownerLogin);
     expect(owner).toStartWith("hk-platform.session_token=");

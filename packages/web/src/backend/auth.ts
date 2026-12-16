@@ -92,7 +92,7 @@ export const auth = betterAuth({
         throw new Error("SMS codes are not enabled");
       },
       // Same canonical form the signup and recovery procedures store.
-      phoneNumberValidator: (value) => isValidPhone(value) && value === normalizePhone(value),
+      phoneNumberValidator: (value: string) => isValidPhone(value) && value === normalizePhone(value),
     }),
   ],
 });

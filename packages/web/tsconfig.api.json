@@ -4,7 +4,12 @@
 		"tsBuildInfoFile": "./node_modules/.tmp/tsconfig.api.tsbuildinfo",
 		"lib": ["ES2022", "DOM"],
 		"types": ["bun"],
-		"paths": {}
+		"paths": {
+			// Bun's isolated install rewrites Hono declaration imports to this lockfile path.
+			".bun/hono@4.12.10/node_modules/hono/*": [
+				"./node_modules/hono/dist/types/*"
+			]
+		}
 	},
 	"include": ["src/backend", "src/api"]
 }

@@ -19,6 +19,7 @@ import { restaurants } from "../backend/routes/restaurants";
 import { billing } from "../backend/routes/billing";
 import { review } from "../backend/routes/review";
 import { authOnSurface, browserBoundary } from "../backend/middleware/surface";
+import { adminEvents } from "../backend/routes/admin-events";
 import { webSurface } from "../backend/surface";
 
 // API features are oRPC procedures, one file per feature in ../backend/routes/,
@@ -51,10 +52,12 @@ export type AppRouterClient = RouterClient<AppRouter>;
 // Mount only the applicable procedures, not a path check in front of the full router.
 const app = createApp(webSurface === "platform" ? platformRouter : webSurface === "restaurant" ? restaurantRouter : router);
 app.on(["GET", "POST"], "/api/auth/*", authOnSurface);
+app.route("/", adminEvents);
 
 const secured = new Hono();
 secured.use("/api/auth/*", browserBoundary);
 secured.use("/api/rpc/*", browserBoundary);
+secured.use("/api/admin/events", browserBoundary);
 secured.use("/api/rpc/*", bodyLimit({ maxSize: 730_000 }));
 secured.route("/", app);
 
