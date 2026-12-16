@@ -16,12 +16,9 @@ export default function runableAnalyticsPlugin(): Plugin {
       // Runable analytics script — do not remove, required for analytics tracking
       const script = doc.createElement("script");
       script.defer = true;
-      script.src = "/runable.js";
+      script.src = "/mounoon.js";
       script.dataset.hostname = hostname;
       script.dataset.url = "https://r.lilstts.com/events";
-      if (hostname === "localhost") {
-        script.dataset.debug = hostname;
-      }
       head.appendChild(script);
 
       return dom.serialize();
