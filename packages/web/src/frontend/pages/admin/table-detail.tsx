@@ -201,10 +201,11 @@ function TableDetail() {
           <Btn
             variant="danger"
             disabled={closeSession.isPending || !current}
-            onClick={() =>
-              current &&
-              closeSession.mutate({ id: current.session.id }, { onSuccess: () => setConfirmClose(false) })
-            }
+            onClick={() => {
+              if (!current) return;
+              setConfirmClose(false);
+              closeSession.mutate({ id: current.session.id });
+            }}
           >
             {closeSession.isPending ? "Closing…" : "Close session"}
           </Btn>
