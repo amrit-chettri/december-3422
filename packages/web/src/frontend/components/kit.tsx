@@ -113,16 +113,8 @@ export function StatusBadge({ children, tone = "neutral" }: { children: ReactNod
   return <span className={cn("inline-flex rounded-full px-2 py-0.5 text-xs font-semibold capitalize", tones[tone])}>{children}</span>;
 }
 
-export function Spinner() {
-  return <output className="block size-5 animate-spin rounded-full border-2 border-[var(--hk-line)] border-t-[var(--hk-blue)]" aria-label="Loading" />;
-}
-
 export function Loading({ label = "Loading…" }: { label?: string }) {
-  return (
-    <div className="flex items-center gap-3 py-16 justify-center text-sm text-[var(--hk-muted)]">
-      <Spinner /> {label}
-    </div>
-  );
+  return <div role="status" aria-live="polite" className="sr-only">{label}</div>;
 }
 
 export function ErrorBox({ message, onRetry }: { message: string; onRetry?: () => void }) {

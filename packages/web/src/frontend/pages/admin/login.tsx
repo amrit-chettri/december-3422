@@ -4,7 +4,6 @@ import { Link, Redirect } from "wouter";
 import { authClient, isAdmin } from "../../lib/auth";
 import { normalizePhone, isValidPhone } from "../../../shared/phone";
 import { RestaurantAuthLayout } from "../../components/restaurant-auth-layout";
-import { Loading } from "../../components/kit";
 
 export default function AdminLogin() {
   const session = authClient.useSession();
@@ -18,7 +17,6 @@ export default function AdminLogin() {
   const [forgotOpen, setForgotOpen] = useState(false);
   const [forgotPhone, setForgotPhone] = useState("");
 
-  if (session.isPending) return <Loading label="Checking access…" />;
   if (isAdmin(session.data?.user)) return <Redirect to="/admin" />;
 
   async function submit(event: FormEvent) {
